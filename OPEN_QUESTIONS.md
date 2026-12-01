@@ -18,9 +18,10 @@ Pravidla změn modelu jsou v `CLAUDE.md` (sekce 3) a mají přednost.
    den, (c) zlepšení potvrdí aspoň dva nezávislé dny. Oprava logické chyby (hladina čtená dvakrát apod.) je výjimka,
    ale musí mít test. Nikdy neladit podle jednoho dne.
 
-## Stav dat (k 2026-11-15)
+## Stav dat (k 2026-12-01)
 
-- Zlatá sada: 4 dny, 6 srovnatelných hodnocení. Model 3× přesně, 3× podhodnotil, 0× nadhodnotil.
+- Zlatá sada: 15 dní, 21 srovnatelných hodnocení. Model 15× přesně, 5× podhodnotil, 1× nadhodnotil (viz Q15).
+- (Starší stav k 2026-11-15: 4 dny, 6 hodnocení.)
 - Hodnocení jsou **zkreslená výběrem** (admin jezdí tam, kde předpověď vypadá dobře). Falešná NO_GO se odhalí jen
   náhodou.
 - Dosud nemáme žádné pozorování v pásmu RH800 60–75 % (viz Q1).
@@ -167,6 +168,45 @@ RH850 80 %, RH800 84 % ⇒ cap 25 přes `z(800)` místo vrstvy), takže Q1 se ne
 **Původní návrh textu (pro přehled).** Sjednotit text: při `problem = fog` a `inversion_case = above/edge`
 nepsat „vrchol je nad vrstvou" bez vysvětlení, např. „Pod vrcholem je vrstva mraků, ale vzduch nad ní je vlhký
 (RH 800 hPa X %), vrchol může být ve vlhku/mlze." Nutné předat do souhrnu zdroj `fog` (vrchol vs. vítr vs. přízemí).
+
+## Q15 · Arieiro 24. 11.–1. 12. 2026: kde model chybuje a kde ne – `WATCH`
+
+Zlatá sada nově obsahuje 15 hodnocení Arieira (8 východů, 7 západů; viz `ground_truth/ratings.json`). Model na nich:
+12× přesně, 1× nadhodnotil (26. 11. východ), 2× podhodnotil (30. 11. východ o dva stupně, 1. 12. východ o jeden; 30. 11. západ je ve zpětném výpočtu trefený, jen živá předpověď den předem se mýlila, viz D). Všech 7 mlhových dnů 27.–29. 11. (východ i západ) je
+trefených. Hodnocení „24. 11. východ NO_GO" je odhad z popisu „oblačno dost".
+
+**A. 26. 11. východ: model GO 88 %, skutečnost mlha.** Horní hranice mraků 1664 m, vrchol jen 154 m nad ní,
+`inversion_case: above` (práh > 100 m), brána mlhy 1,0 (žádné vlhko ve výšce vrcholu v datech). Živá předpověď den
+předem dala také 88 %. Podezření: rezerva 150 m nad vrstvou je v praxi příliš malá (mlha ve vrcholových vlnách,
+chyba modelu v hladině RH ≈ 100–200 m). Hrana `above` vs. `edge` (100 m) je neověřený práh. Důkaz: 1 den;
+srovnání: 15. 11. (rezerva 336 m) a 25. 11. (838 m), které vyšly dobře. **Nevyladit podle jednoho dne**, sbírat dny
+s rezervou 100–300 m.
+
+**B. 30. 11. východ: model NO_GO 24 %, skutečně pěkný.** Vrstva mraků do 1318 m (500 m pod vrcholem), ale brána
+mlhy 0,50 z `summit_rh` (vlhko ve výšce vrcholu). Alert „fog" stejně v živé předpovědi den předem i v den (18–20 %).
+Stejný vzorec jako 12. 11. Bica (brána `fog` 0,76) a Q14: `summit_rh` strmá rampa 70→90 % trestá vlhko, které
+se v realitě nepromění v mlhu. 2 dny (12. 11. Bica, 30. 11. Arieiro) naznačují příliš ostrou bránu `summit_rh`,
+ale 26. 11. (A) ukazuje opačný směr, takže zpřísnění/uvolnění zároveň nelze. Dokud nejsou ≥ 2 další dny, nechat.
+
+**C. 1. 12. východ: model NO_GO 25 % (strop přelévání bez vrstvy), skutečně „maybe, celkem mračno".** Žádná vrstva
+mraků, `inversion_case: none`, alert `spillover`. Je to 3. den (po 12. 11. Bica a 16.–17. 11.) kdy wet-column strop z Q1
+zasáhl bez důkazu mraků a realita byla lepší než NO_GO. Naopak 27.–28. 11. strop zasáhl s vrstvou/mlhou a trefil.
+⇒ Q1 má teď jasnější návrh: omezit strop na případy, kdy je k RH vrstva potvrzena (RH ≥ 80 % nebo nalezená vrstva).
+Podmínky (a) fyzika ano, (b) žádné zhoršení musí ověřit backtest, (c) nezávislé dny: 12. 11. Bica, 1. 12. Arieiro.
+Zbývá spustit backtest s navrženou změnou, ale až po rozhodnutí (uživatel nechce měnit model z jediného zjištění).
+
+**D. 30. 11. západ: živá předpověď den předem 35 % NO_GO, zpětný výpočet z archivu 82,5 % GO, skutečnost „nádhera".**
+Živý model viděl `canvas_cloud 0 %` (čisté nebe → malé plátno, `weakest: cloud_canvas`), archiv dal jiná oblaka.
+Dvě možnosti: (i) předpověď na 24 h byla jiná než realita (model NWP), (ii) čisté nebe má pro západ na hoře
+příliš nízký strop 35 %. Stejný strop 35 % měl i 25. 11. (tam mlha, trefa náhodou) a 29. 11. Nelze rozhodnout.
+**Důležité:** backtest na archivních datech (analýza) a živá předpověď den předem se rozcházejí; srovnávat vždy
+oba sloupce (skript je ukazuje).
+
+**E. Technická poznámka.** V `forecast_log.jsonl` jsou záznamy `lead 0` zapsané po východu (např. 29. 11. 07:44 UTC
+GO 73 %); pro hodnocení předpovědi se hodí jen `lead 1`.
+
+**Návrh dalších kroků (nevyžaduje rozhodnutí):** (1) ptát se na další hodnocené dny, hlavně rezerva 100–300 m
+nad vrstvou a vlhko ve výšce vrcholu; (2) po ≥ 2 dalších dnech Q1/C rozhodnout; (3) nezavádět nové výjimky pro Arieiro.
 
 ---
 

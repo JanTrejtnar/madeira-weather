@@ -17,6 +17,22 @@ MAX_ERROR = {
     (date(2026, 11, 12), "arieiro"): 0,
     (date(2026, 11, 12), "bica_da_cana"): 1,  # mlhová brána 0,76; strop přelévání odstraněn opravou wet-column
     (date(2026, 11, 12), "ponta_do_pargo"): 2,  # brána dohlednosti 0,59; skutečně pěkný, částečně štěstí
+    # Arieiro 24.11.–1.12. (východy a západy), viz ground_truth/ratings.json
+    (date(2026, 11, 24), "arieiro"): 0,
+    (date(2026, 11, 24), "arieiro_sunset"): 0,
+    (date(2026, 11, 25), "arieiro"): 0,
+    (date(2026, 11, 25), "arieiro_sunset"): 0,
+    (date(2026, 11, 26), "arieiro"): 2,  # model GO 88 %, skutečně mlha (inverze 148 m pod vrcholem)
+    (date(2026, 11, 26), "arieiro_sunset"): 0,
+    (date(2026, 11, 27), "arieiro"): 0,
+    (date(2026, 11, 27), "arieiro_sunset"): 0,
+    (date(2026, 11, 28), "arieiro"): 0,
+    (date(2026, 11, 28), "arieiro_sunset"): 0,
+    (date(2026, 11, 29), "arieiro"): 0,
+    (date(2026, 11, 29), "arieiro_sunset"): 0,
+    (date(2026, 11, 30), "arieiro"): 2,  # model NO_GO 24 % (mlhová brána), skutečně pěkný
+    (date(2026, 11, 30), "arieiro_sunset"): 0,
+    (date(2026, 12, 1), "arieiro"): 1,  # model NO_GO 25 %, skutečně maybe
 }
 
 
