@@ -22,7 +22,7 @@ MAX_ERROR = {
     (date(2026, 11, 24), "arieiro_sunset"): 0,
     (date(2026, 11, 25), "arieiro"): 0,
     (date(2026, 11, 25), "arieiro_sunset"): 0,
-    (date(2026, 11, 26), "arieiro"): 2,  # model GO 88 %, skutečně mlha (inverze 148 m pod vrcholem)
+    (date(2026, 11, 26), "arieiro"): 2,  # model GO 88 %, skutečně mlha (vrchol jen ~154 m nad vrstvou mraků)
     (date(2026, 11, 26), "arieiro_sunset"): 0,
     (date(2026, 11, 27), "arieiro"): 0,
     (date(2026, 11, 27), "arieiro_sunset"): 0,
@@ -33,6 +33,16 @@ MAX_ERROR = {
     (date(2026, 11, 30), "arieiro"): 2,  # model NO_GO 24 % (mlhová brána), skutečně pěkný
     (date(2026, 11, 30), "arieiro_sunset"): 0,
     (date(2026, 12, 1), "arieiro"): 1,  # model NO_GO 25 %, skutečně maybe
+    (date(2026, 12, 1), "arieiro_sunset"): 0,
+    # Arieiro 2.–7. 12. (viz Q16 v OPEN_QUESTIONS.md)
+    (date(2026, 12, 2), "arieiro"): 2,  # model NO_GO 20 % (mlhová brána, vrstva 522 m pod vrcholem), skutečně pěkný
+    (date(2026, 12, 2), "arieiro_sunset"): 0,
+    (date(2026, 12, 3), "arieiro"): 0,
+    (date(2026, 12, 4), "arieiro"): 0,
+    (date(2026, 12, 5), "arieiro"): 0, (date(2026, 12, 5), "arieiro_sunset"): 0,
+    (date(2026, 12, 6), "arieiro"): 2,  # model NO_GO 25 % (strop přelévání bez vrstvy mraků, Q1), skutečně pěkný
+    (date(2026, 12, 6), "arieiro_sunset"): 0,
+    (date(2026, 12, 7), "arieiro"): 1,  # model NO_GO 22 % (mlhová brána, vrstva 739 m pod vrcholem), skutečně maybe
 }
 
 

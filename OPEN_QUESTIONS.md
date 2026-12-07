@@ -18,9 +18,9 @@ Pravidla změn modelu jsou v `CLAUDE.md` (sekce 3) a mají přednost.
    den, (c) zlepšení potvrdí aspoň dva nezávislé dny. Oprava logické chyby (hladina čtená dvakrát apod.) je výjimka,
    ale musí mít test. Nikdy neladit podle jednoho dne.
 
-## Stav dat (k 2026-12-01)
+## Stav dat (k 2026-12-07)
 
-- Zlatá sada: 15 dní, 21 srovnatelných hodnocení. Model 15× přesně, 5× podhodnotil, 1× nadhodnotil (viz Q15).
+- Zlatá sada: 22 dní, 31 srovnatelných hodnocení. Model 22× přesně, 8× podhodnotil, 1× nadhodnotil (viz Q15, Q16).
 - (Starší stav k 2026-11-15: 4 dny, 6 hodnocení.)
 - Hodnocení jsou **zkreslená výběrem** (admin jezdí tam, kde předpověď vypadá dobře). Falešná NO_GO se odhalí jen
   náhodou.
@@ -207,6 +207,84 @@ GO 73 %); pro hodnocení předpovědi se hodí jen `lead 1`.
 
 **Návrh dalších kroků (nevyžaduje rozhodnutí):** (1) ptát se na další hodnocené dny, hlavně rezerva 100–300 m
 nad vrstvou a vlhko ve výšce vrcholu; (2) po ≥ 2 dalších dnech Q1/C rozhodnout; (3) nezavádět nové výjimky pro Arieiro.
+
+## Q16 · Arieiro 2.–7. 12. 2026: podhodnocení při vlhkém sloupci a při vrstvě hluboko pod vrcholem – `WATCH`
+
+**Data.** Východ: 2/12 GO, 3/12 GO, 4/12 NO_GO (odhad: „hodně mračno"), 5/12 GO, 6/12 GO, 7/12 MAYBE (odhad). Západ:
+1/12 NO_GO (v mraku), 2/12 GO, 5/12 GO, 6/12 NO_GO (v mraku). Západy 3., 4. a 7. 12. nehodnoceny. Model (archivní
+zpětný výpočet) vs. předpověď den předem (`forecast_log`, lead 1); u východů se obě čísla shodují, u západů se liší
+(1/12 11 vs. 21 %, 6/12 35 vs. 5 %), verdikt je ale vždy stejný.
+
+| Den | Událost | Realita | Model (hindcast) | Předpověď den předem |
+|---|---|---|---|---|
+| 2/12 | východ | GO | 20 % NO_GO ✗ | 25 % NO_GO |
+| 3/12 | východ | GO | 92 % GO ✓ | 91 % GO |
+| 4/12 | východ | NO_GO | 25 % NO_GO ✓ | 25 % NO_GO |
+| 5/12 | východ | GO | 87 % GO ✓ | 78 % GO |
+| 6/12 | východ | GO | 25 % NO_GO ✗ | 25 % NO_GO |
+| 7/12 | východ | MAYBE | 22 % NO_GO ✗ (o 1) | 20 % NO_GO |
+| 1/12 | západ | NO_GO | 11 % NO_GO ✓ | 21 % NO_GO |
+| 2/12 | západ | GO | 93 % GO ✓ | 87 % GO |
+| 5/12 | západ | GO | 83 % GO ✓ | 81 % GO |
+| 6/12 | západ | NO_GO | 35 % NO_GO ✓ | 5 % NO_GO |
+
+Západy 4/4 správně, východy 3 z 6 přesně, 3× podhodnoceno (2/12 a 6/12 o dva stupně, 7/12 o jeden). Žádné nadhodnocení.
+
+**A. „Vrchol v mlze" vs. „vrchol mimo mlhu, ale hodně mraků".** Model nemá pro druhý případ vlastní kategorii: „mračno"
+vidí jako nízkou/střední oblačnost a vlhkost. 4/12 (NO_GO) a 7/12 (MAYBE) skončily oba NO_GO, tj. 4/12 sedí, 7/12 je
+o stupeň níž. Rozdíl od mlhy: u 7/12 je vrstva 739 m pod vrcholem, `fog_source` = `surface`, vítr slabý (nárazy 14
+km/h). 4/12 vrstva nenalezena, RH 850/800 hPa 79/78 %, nárazy 14 km/h, nízká oblačnost 29 %.
+
+**B. Strop přelévání bez vrstvy (Q1): tři dny.** 1/12 (MAYBE), 4/12 (NO_GO), 6/12 (GO) mají `inversion_case: none`, RH
+850/800 hPa 78–83 % / 68–82 % a strop 25 % (`inside_cap`) z pravidla vlhkého sloupce; „mraky sahají k ~2 070–2 084 m"
+je odvozeno z z(800 hPa), ne z mraků. 4/12 strop trefil (správně NO_GO), 1/12 a 6/12 ne. Kritérium Q1 („≥ 2 hodnocené dny
+se `spillover` v pásmu RH800 60–75 % dopadly GO/MAYBE") splňuje 6/12 (RH800 68 %); 1/12 má RH800 82 % (mimo pásmo).
+RH ani nízká oblačnost je nerozliší: 29. 11. (mlha, RH800 64 %, nízká 29 %) vs. 6. 12. (GO, RH800 68 %, nízká 17 %).
+Kandidát „strop jen když nízká oblačnost ≥ 25 %" by opravil jen 6/12 – jeden den, ne dva. **Beze změny.**
+
+**C. Mlhová brána při vrstvě 500–740 m pod vrcholem.** 30/11 (GO, brána 0,50 `summit_rh`), 2/12 (GO, 0,36 `surface`),
+7/12 (MAYBE, 0,46 `surface`) a dříve 12/11 Bica jsou podhodnoceny. Ale 29/11 (vrstva 658 m pod vrcholem, brána 0,39 `surface`)
+a 27/11 (389 m, 0,40) byly skutečné mlhy. Podle hloubky vrstvy je nerozlišíme. Jediný pozorovaný rozdíl je vítr: GO/MAYBE
+dny mají nárazy 9–14 km/h, mlhy 23–27 km/h (28/11 s 11 km/h je uvnitř vrstvy, tedy jiný případ), ale to je 5 dní, ne model.
+Hypotéza H1: u `surface` zdroje a slabých nárazů (< ~15 km/h) je přízemní vlhkost pod vrstvou méně relevantní. **Nezavádět**,
+dokud nepřibudou aspoň dva nezávislé dny každého směru a backtest 27./29. 11. zůstane NO_GO.
+
+**D. Řešení bez zásahu do modelu: zobrazení nejistoty.** Podhodnocení jsou systematicky o 1 stupeň a vždy v případě
+„vlhko, ale bez nálezu mraku nad vrcholem". Produktově (Q8) by šlo tyto dny označit jako „nejisté – zkontroluj webkameru"
+místo „NO_GO". Nemění skóre ani backtest.
+
+**Nová pozorování na sběr:** ráno na vrcholu zapisovat (a) mlha ano/ne, (b) zda byl vidět obzor na východě, (c) vítr.
+Tři kategorie místo jednoho slova rozliší „mlha" od „mraky bez mlhy".
+
+## Q17 · Sezónnost: má roční období vliv na GO / MAYBE / NO_GO? – `WATCH` (bez změny)
+
+**Otázka.** Mělo by se zimní období (nebo léto) počítat jinak než ostatní?
+
+**Co model dělá teď.** Kód ani `weights.yaml` neobsahují žádnou závislost na měsíci. Sezónu přenáší tři věci, které se
+počítají z dat dne: (1) azimut a čas východu/západu (`domain/solar.py`, dynamický obzor `dynamic_horizon`), (2) profil
+atmosféry z Open-Meteo (T, RH, z na 925/850/800/700 hPa, nárazy), (3) horní hranice mraků a vrstva odvozené z RH ≥ 85 %.
+Prahy jsou fyzikální (RH, rezerva vůči hřebeni 1 818 m, nárazy), ne kalendářní. Takže *vstupy* sezónu obsahují.
+
+**Co se v zimě fyzikálně mění (Madeira, ~1 800 m).**
+- Pasát a inverze: nejčastější a nejníže (typ. deck 1 000–1 700 m) v létě; v zimě ji častěji ruší fronty a řezy studeného
+  vzduchu, vrstva bývá hlubší, výš a rozpadlá. Dolní hranice vrstvy sedí na 800 hPa → víc dnů „vlhký sloupec" bez čisté
+  inverze (naše Q1 dny 1., 4., 6. 12.).
+- Frontální/cirrová oblačnost (high/mid cloud) přibývá; cirry barvy často *zlepšují* (model tak počítá `color`), hustá
+  střední vrstva (11/24, 12/4) ale slunce zakryje (brána `overcast`).
+- Nižší sluneční úhel a pozdější východ (~07:45 WET) → světlo je delší, barvy jsou jiné, ale to řeší azimut a čas.
+- Teplotní rozdíl T–Td a přízemní vlhkost: zimní vzduch je blíž nasycení, `surface` fog gate trestá víc dnů.
+
+**Co ukazují naše data.** Zlatá sada je celá z října–prosince (22 dní); **léto ani jaro neznáme**. Bilance 22 přesně / 8×
+podhodnoceno / 1× nadhodnoceno: model je v zimě konzervativní (systematicky podhodnocuje, nenadhodnocuje). To je
+bezpečná chyba, ale ne zadarmo (propadlé pěkné ráno, 30/11, 2/12, 6/12). Podhodnocení mají společný rys – vlhko bez
+potvrzeného mraku (Q1, Q15 B, Q16 B–C), ne sezónu jako takovou.
+
+**Můj názor.** (1) Nezavádět sezónní přepínač ani váhy pro zimu: máme jednu sezónu dat, přepínač by byl overfitting
+na ni a letní chování bychom nemohli ověřit. (2) Vlhkostní prahy (`summit_rh` 70–90 %, `spill_hard_rh` 60 %) jsou kandidáti
+na úpravu *obecně*, ne sezónně; rozhodnout podle Q1/Q16 dat. (3) Cenné je sbírat data z jara/léta: stejná hodnocení,
+stejný backtest – pokud tam model nepodhodnocuje, je odchylka sezónní a teprve pak se hodí sezónní kalibrace. (4) Do
+doby než budou data: přidat do výstupu nejistotu (Q16 D) a v zimě upozorňovat „podhodnocení je možné".
+**Kontrola, která by sezónní rozdíl ukázala:** stejný graf chyba(model) – rok-den po prvním létě; do té doby nelze říct.
 
 ---
 
