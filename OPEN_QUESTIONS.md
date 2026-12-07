@@ -295,3 +295,6 @@ doby než budou data: přidat do výstupu nejistotu (Q16 D) a v zimě upozorňov
 | 2026-11-13 | Bica wet-column (stejná hladina dvakrát) | `FIXED` | commit `0cb6b58`, test `test_bica_single_moist_level_at_summit_does_not_cap_clear_sunrise` |
 | 2026-11-15 | Web „Načítám předpověď…" (chybějící čárka v `docs/index.html`) | `FIXED` | commit `9a763de`, test `tests/test_frontend.py` (`node --check` inline skriptů) |
 | 2026-11-13 | Telegram bot, `data/madeira.db` jako zdroj pravdy | `FIXED` | skutečnost je v `ground_truth/ratings.json` (`madeira rate`), commit `b5152a2` |
+| 2026-12-07 | Q16/Q17 sezónnost, pozorování 2.–7. 12. | `WATCH`, bez změny modelu | Uživatel schválil: žádný sezónní přepínač, prahy zůstávají univerzální; verdikty 24/11, 1/12, 4/12, 7/12 potvrzeny; západy 3., 4., 7. 12. zůstávají nehodnoceny. |
+| 2026-12-07 | Q16 D – zobrazení nejistoty („vlhko bez potvrzeného mraku → zkontroluj webkameru") | `TODO` (schváleno, neimplementováno) | Jen výstup, skóre ani backtest se nemění. Spouštěč: cap přelévání bez nalezené vrstvy (`spill_deck` bez mraku) nebo mlhová brána s vrstvou ≥ 500 m pod vrcholem. Provést jako samostatnou změnu s testem. |
+| 2026-12-07 | Formát ranních pozorování | `DOHODNUTO` | Odteď: mlha ano/ne, obzor na východě viditelný ano/ne, vítr (pocitově). Podklad pro hypotézu H1 (vítr) v Q16. |
