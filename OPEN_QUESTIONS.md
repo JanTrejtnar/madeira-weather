@@ -340,6 +340,46 @@ Popis „občas v mraku, občas moc hezký pohled" je hraniční a odhad verdikt
 **Další kroky.** (1) Rozhodnout, zda pro tenkou rezervu přijmout výjimku z pravidla (b) (posun na MAYBE), nebo zvolit jen zobrazení nejistoty (A2). (2) Dál sbírat pozorování ve formátu mlha
 ano/ne, obzor na východě, vítr. (3) U B hlídat dny s dohledností < 2 km při suchém sloupci.
 
+## Q19 · Optimalizace predikce: vertikální rozlišení, více modelů, rozdíl hindcast × provoz – `OPEN`
+
+Analýza z 2026-12-14 nad 27–30 hodnocenými východy Arieira (zlatá sada + říjnová kalibrace) a kódem
+(`inversion.py`, `sunrise.py`, `fetchers/open_meteo.py`). Skripty byly jednorázové (mimo repozitář), v kódu nic nezměněno.
+
+**1. Hindcast není to, co vidí uživatel.** `historical_forecast` vrací pro Arieiro hodnoty GFS (RH 825 hPa je shodná s
+`gfs_seamless`), živá předpověď je `best_match` a liší se: 14/12 živě 17 % NO_GO ✓ (hindcast 90 % GO ✗), 9/12 živě 10 % ✓
+(hindcast 66 %), 30/11 západ živě 35 % ✗ (hindcast 82 % ✓). Přesnost dne předem 25/39, hindcast 24/39 – souhrnně stejná,
+po dnech ne. **Důsledek:** backtest ověřuje model nad jinými daty než provoz. Návrh (bez dopadu na skóre): do `forecast_log`
+ukládat vstupní profil (RH/z/T 925–700 hPa, oblačnost) při každém běhu, ať jde příště zpětně přehrát přesně to, co model viděl.
+
+**2. Hladina 825 hPa leží na vrcholu a model ji nepoužívá.** Open-Meteo ji nabízí (z825 1 740–1 848 m, vrchol 1 818 m).
+Model čte jen 925/850/800/700 hPa (900 hPa stahuje a nepoužívá) a RH ve výšce vrcholu (`summit_rh`) interpoluje mezi 850 a
+800 hPa. Profil přitom není monotónní: 12/12 RH 850/825/800 = 66/76/27 %, 14/12 = 52/79/57 % – interpolace dá 47 a 54 %,
+skutečně vlhká vrstva leží přesně u vrcholu. Experiment (jen východy): `summit_rh = max(interpolace, RH825)` zvedne 12/12 z 95 na
+64 % a 14/12 z 90 na 53 % (obě stále o stupeň vedle: GO → MAYBE), **žádné ze 30 hodnocení se nezhorší**, Σ|chyba| 20 → 18.
+Čisté nahrazení RH825 a třístupňová interpolace dávají totéž. Kandidát **H2** (fyzikální: měřená hladina u vrcholu místo
+dopočtu). Čeká na schválení; vyžaduje přidat `*_825hPa` do `LEVEL_VARS`, znovu stáhnout fixtury a test. Potvrzení jen dvěma
+dny (12/12, 14/12, souvislé období), proto opatrně.
+
+**3. RH825 sama nestačí.** AUC pro NO_GO × GO: skóre modelu 0,74; RH825 0,81. V pásmu 58–67 % se ale GO (58, 62, 65, 67) a NO_GO
+(61–67) překrývají. Prahy fog gate podle toho nepřelaďovat.
+
+**4. Více modelů (Q10) dává největší signál, ale i největší riziko přeučení.** AUC samotné RH 850 hPa: GFS 0,71, ICON 0,73,
+Météo-France 0,84, ECMWF 0,88, průměr čtyř modelů 0,87 (výběr „ECMWF + MF" 0,93 je post hoc, nezobecňovat). Model znovu
+spočtený z profilu každého modelu zvlášť a skóre sloučené minimem: 14/22 přesných východů místo 11/22, nadhodnocení 6 → 3,
+podhodnocení beze změny (5). Průměr profilů před skórováním nepomohl (AUC 0,66). Pozor: ECMWF nemá 800 hPa (fallback 700 hPa
+v `rh_aloft`/`summit_rh`), jeho skóre je proto méně věrohodné a rozptyl skóre mezi modely (až 70–80 bodů, např. 27/11, 6/12,
+14/12) je zčásti artefakt. n = 22, žádný práh nebyl laděn, ale agregátorů jsem zkoušel čtyři.
+
+**5. Nálezy v kódu.** (a) `_confidence(days_ahead)` dává pevné ±5 podle předstihu; skutečná nejistota (rozptyl modelů,
+tenká rezerva nad vrstvou, Q18) se do `score_range` nepromítá. (b) Horní hranice vrstvy je jeden bod z interpolace, ačkoli
+leží kdekoli mezi saturovanou a suchou hladinou (Q18). (c) Rozlišení dnů s tenkou rezervou z dat modelu nejde (Q18 A2).
+(d) Prahy verdiktu 70/45 jsou pevné; skóre není kalibrované na pravděpodobnost.
+
+**Doporučené pořadí.** (1) Logovat vstupní profily do `forecast_log` (nulové riziko, umožní férový backtest). (2) H2: RH825 jako
+`summit_rh` (malá, splňuje (a)–(b), potvrzení 2 dny). (3) Rozptyl více modelů použít jako *nejistotu* (rozsah skóre a hláška
+„zkontroluj webkameru", Q16 D), ne jako změnu skóre, dokud nebude víc hodnocených dnů. (4) Dál sbírat pozorování (mlha ano/ne,
+obzor, vítr).
+
 ---
 
 ## Log rozhodnutí
@@ -353,3 +393,4 @@ ano/ne, obzor na východě, vítr. (3) U B hlídat dny s dohledností < 2 km př
 | 2026-12-07 | Q16 D – zobrazení nejistoty („vlhko bez potvrzeného mraku → zkontroluj webkameru") | `TODO` (schváleno, neimplementováno) | Jen výstup, skóre ani backtest se nemění. Spouštěč: cap přelévání bez nalezené vrstvy (`spill_deck` bez mraku) nebo mlhová brána s vrstvou ≥ 500 m pod vrcholem. Provést jako samostatnou změnu s testem. |
 | 2026-12-07 | Formát ranních pozorování | `DOHODNUTO` | Odteď: mlha ano/ne, obzor na východě viditelný ano/ne, vítr (pocitově). Podklad pro hypotézu H1 (vítr) v Q16. |
 | 2026-12-14 | Q18 – pozorování 8.–14. 12. (osm nadhodnocení, mlha při vrstvě 120–150 m pod vrcholem) | `OPEN`, bez změny modelu | Zkoušeno: rezerva 250 m / rampa 150 m i intervalový odhad horní hranice; obě zhorší říjnové GO dny 10/10 a 11/10 (kalibrační sada), proto **nezavedeno**. Q18 A2. 12/12 a 14/12 nevysvětleno. |
+| 2026-12-14 | Q19 – analýza optimalizace predikce (hladina 825 hPa, více modelů, hindcast × provoz) | `OPEN`, bez změny modelu | Kandidát H2 (RH825 jako `summit_rh`) opraví 12/12 a 14/12 bez zhoršení; více modelů a logování vstupů navrženo. Čeká na rozhodnutí. |
