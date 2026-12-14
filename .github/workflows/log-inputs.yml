@@ -1,0 +1,55 @@
+name: Log forecast inputs
+
+# Surové vstupy předpovědi (profil 925–700 hPa, pět modelů) do ground_truth/forecast_inputs/ – jen záznam, do skóre nevstupují.
+# Fáze `eve` (večer předem, před 23:00 UTC) a `morn` (1–4 h před východem/západem) se nepřepisují, viz
+# src/madeira/services/forecast_inputs.py. Běh mimo tato okna nic nezapíše.
+on:
+  schedule:
+    # cron v UTC (Madeira je WET/WEST); minuty mimo :00 kvůli špičce fronty. Zimní i letní východ/západ:
+    - cron: "20 4 * * *"   # 2–4 h před východem (zima 3,7 h, léto 2 h)
+    - cron: "20 5 * * *"   # finální potvrzení východu (zima 2,7 h, léto 1 h)
+    - cron: "40 14 * * *"  # 3,3 h před zimním západem
+    - cron: "10 18 * * *"  # 1,8 h před letním západem
+    - cron: "10 21 * * *"  # večer předem pro zítřejší východ i západ (před 23:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-forecast  # sdílená fronta s hlavním exportem: nikdy ne dva push najednou
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -e .
+
+      - name: Log forecast inputs
+        run: madeira log-inputs
+
+      - name: Commit and push if changed
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -z "$(git status --porcelain -- ground_truth/forecast_inputs)" ]; then
+            echo "No changes in forecast_inputs"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ground_truth/forecast_inputs
+          git commit -m "Update forecast inputs"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

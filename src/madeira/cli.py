@@ -17,6 +17,7 @@ from madeira.services import (
     backtest,
     evaluation,
     forecast,
+    forecast_inputs,
     forecast_log,
     mapdata,
     ratings,
@@ -254,6 +255,14 @@ def export_calibration() -> None:
             if r.get(key):
                 r[key] = json.loads(r[key])
     sys.stdout.write(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
+
+
+@app.command("log-inputs")
+def log_inputs() -> None:
+    """Zapíše surové vstupy předpovědi (profil 925–700 hPa, 5 modelů) do ground_truth/forecast_inputs/ (jen Actions)."""
+    n, headers = forecast_inputs.record()
+    cost = headers.get("X-RateLimit-Cost", "?")
+    console.print(f"Log vstupů: {n} řádků, cena dotazu {cost} z minutového limitu {headers.get('X-RateLimit-Limit', '?')}")
 
 
 @app.command("export-web")

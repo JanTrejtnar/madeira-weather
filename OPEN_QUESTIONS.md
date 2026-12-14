@@ -375,10 +375,55 @@ tenká rezerva nad vrstvou, Q18) se do `score_range` nepromítá. (b) Horní hra
 leží kdekoli mezi saturovanou a suchou hladinou (Q18). (c) Rozlišení dnů s tenkou rezervou z dat modelu nejde (Q18 A2).
 (d) Prahy verdiktu 70/45 jsou pevné; skóre není kalibrované na pravděpodobnost.
 
+**Zjištění z prvního živého dotazu (2026-12-14, `log-inputs`).** (1) Živý `best_match` pro Madeiru je v hodnotách shodný s
+`icon_seamless`; u proměnných, které ICON nemá (hladina 825 hPa), se doplňuje z GFS. Hindcast `historical_forecast` je naopak GFS.
+Backtest tedy neověřuje to, co vidí uživatel. (2) Hladinu 825 hPa vrací jen GFS a `best_match`; ECMWF, ICON ani Météo-France ji
+nemají (ECMWF nemá ani 800 hPa), proto kroky (b) a (c) musí modely převést na společnou výškovou mřížku z hladin, které mají.
+(3) `visibility` chybí v ECMWF, ICON i Météo-France, `precipitation_probability` v Météo-France. (4) Modely se silně rozcházejí:
+nárazy GFS 6 vs. ICON 27–37 km/h, nízká oblačnost 1 % (MF) až 100 % (GFS) pro stejnou hodinu. (5) Cena dotazu: 136,5 jednotky
+minutového limitu 600 (hlavní dotaz pipeline 61,2); 5 běhů denně ≈ 680 jednotek, řádově 7 % denního limitu 10 000.
+
+**Logování vstupů (zavedeno 2026-12-14, bez vlivu na skóre).** `madeira log-inputs` (workflow `log-inputs.yml`) zapisuje
+`ground_truth/forecast_inputs/YYYY-MM-DD.jsonl` (den události): `best_match`, ECMWF, ICON, GFS, Météo-France × 7 lokalit
+(Arieiro, východní a západní obzor, Funchal, São Vicente, Bica da Cana, Ponta do Pargo) × východ/západ, okno ±2 h, na hladinách
+925/850/825/800/700 hPa teplota, RH, výška, rychlost a směr větru, přízemní veličiny. Fáze `eve` (poslední běh před 23:00 UTC
+dne předtím) a `morn` (poslední běh 1–4 h před událostí, cílově 2–3 h) se nepřepisují. Spotřeba každého běhu se zapisuje do
+`api_cost.jsonl`. Velikost ~80 kB na fázi, odhad 4–5 MB za měsíc.
+
+**Pravidla vyhodnocení stínového multi-model skóre (zafixováno předem, 2026-12-14).** Cílem je, aby se agregace, váhy a práh
+nemohly dolaďovat zpětně.
+1. **Data:** jen dny po 2026-12-15 se zalogovanými vstupy (`forecast_inputs`), hodnocené pozorováním; starý GFS hindcast se
+   k rozhodnutí o vahách nepoužije. Hodnotí se oba okamžiky zvlášť: `eve` (rozhodnutí, zda vstávat) a `morn` (potvrzení).
+2. **Metrika (primární):** vážená ztráta = Σ cena chyby, kde chyba o stupeň = 1, o dva stupně = 2 a **falešné GO se násobí 2,5**
+   (zbytečná cesta za mlhou je horší než zmeškané pěkné ráno). Sekundárně: počet falešných GO, počet přesných, AUC NO_GO × GO.
+3. **Přijetí:** nejméně 20 nových hodnocených událostí (východ i západ dohromady, z toho aspoň 8 s NO_GO nebo MAYBE). Stínové
+   skóre musí mít nižší váženou ztrátu **a** ne víc falešných GO než nasazené skóre na `eve` i `morn`. Jinak se nenasazuje.
+4. **Zafixováno před startem (nesmí se měnit podle výsledků):** skóre se počítá stejným vzorcem z profilu každého modelu zvlášť
+   (společná výšková mřížka, bez doplňování chybějících hladin z jiného modelu); agregace = nižší ze skóre dostupných modelů
+   (`min`), alternativně průměr jako referenční varianta; váhy modelů jsou stejné. Přidat jiný agregátor nebo model lze jen
+   jako novou, výslovně označenou variantu a vyhodnotí se na dalších 20 událostech.
+5. **Hodnocení bez pozorování** (jako 3/12, 4/12 západy) se do vyhodnocení nezapočítají; verdikty odhadnuté z popisu se
+   označí a počítají se zvlášť.
+
 **Doporučené pořadí.** (1) Logovat vstupní profily do `forecast_log` (nulové riziko, umožní férový backtest). (2) H2: RH825 jako
 `summit_rh` (malá, splňuje (a)–(b), potvrzení 2 dny). (3) Rozptyl více modelů použít jako *nejistotu* (rozsah skóre a hláška
 „zkontroluj webkameru", Q16 D), ne jako změnu skóre, dokud nebude víc hodnocených dnů. (4) Dál sbírat pozorování (mlha ano/ne,
 obzor, vítr).
+
+## Q20 · Veto „vrchol v mlze": dohlednost a vlhkost jako limit, ne jako jedna z komponent – `OPEN` (hypotéza)
+
+**Pozorování.** 14/12 východ: model GO 90 % (po opravě 825 hPa MAYBE 53–55 %) při `visibility` 1 km a RH 825 hPa 79 %, skutečnost
+hodně mraků, hezky vidět nebylo. 13/12 mělo dohlednost 0 km, ale to už chytil strop přelévání. Komponenta `visibility` (váha 0,25)
+se u 14/12 snížila na 0,67 a zbylé komponenty (nízká oblačnost 0 %, vítr, barvy) ji převážily.
+
+**Hypotéza H3.** Pokud je vrchol v mlze nebo ve vlhku, ostatní komponenty (obloha, barvy, vítr) nemají smysl a skóre nemá
+převyšovat strop daný nejhorší z „limitujících" podmínek (dohlednost, RH ve výšce vrcholu, rozdíl T − rosný bod). Dnes jsou tyto
+podmínky jen vážená komponenta (+ brána `fog`, která nezasáhla, protože RH ve výšce vrcholu vyšla z interpolace 54 %).
+Fyzikálně jde o veto, ne o průměr.
+
+**Stav.** Pouze hypotéza, nic se nemění. Nemíchat s dalšími úpravami (825 hPa, multi-model). Ověřit až na zalogovaných datech:
+kolik dnů s dohledností < 2 km při jinak „čistém" profilu bylo skutečně mlha a kolik GO s dohledností < 2 km existuje
+(říjnová kalibrace: 10/10 měl dohlednost 0,7 km a byl GO, takže veto nemůže být jen podle `visibility` modelu).
 
 ---
 
@@ -394,3 +439,5 @@ obzor, vítr).
 | 2026-12-07 | Formát ranních pozorování | `DOHODNUTO` | Odteď: mlha ano/ne, obzor na východě viditelný ano/ne, vítr (pocitově). Podklad pro hypotézu H1 (vítr) v Q16. |
 | 2026-12-14 | Q18 – pozorování 8.–14. 12. (osm nadhodnocení, mlha při vrstvě 120–150 m pod vrcholem) | `OPEN`, bez změny modelu | Zkoušeno: rezerva 250 m / rampa 150 m i intervalový odhad horní hranice; obě zhorší říjnové GO dny 10/10 a 11/10 (kalibrační sada), proto **nezavedeno**. Q18 A2. 12/12 a 14/12 nevysvětleno. |
 | 2026-12-14 | Q19 – analýza optimalizace predikce (hladina 825 hPa, více modelů, hindcast × provoz) | `OPEN`, bez změny modelu | Kandidát H2 (RH825 jako `summit_rh`) opraví 12/12 a 14/12 bez zhoršení; více modelů a logování vstupů navrženo. Čeká na rozhodnutí. |
+| 2026-12-14 | Q19 – logování vstupů (a) a pravidla vyhodnocení stínového multi-model skóre (d) | `DOHODNUTO`, zavedeno | `madeira log-inputs`, workflow `log-inputs.yml`; fáze `eve`/`morn` se nepřepisují; spotřeba 136,5 jednotky na běh. Kroky (b) 825 hPa jako výšková interpolace a (c) stínové skóre následují po ověření spotřeby. |
+| 2026-12-14 | Q20 – veto vrcholu v mlze (dohlednost/vlhkost jako limit) | `OPEN` (hypotéza) | Zapsáno, do skórování se nezasahuje. Pozor na 10/10: GO při dohlednosti modelu 0,7 km. |

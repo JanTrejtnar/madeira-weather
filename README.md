@@ -65,5 +65,6 @@ Nutné nastavení: **Settings → Actions → General → Workflow permissions �
 Bez toho push z workflow selže (chyba 403).
 
 Poznámky:
+- Workflow `log-inputs.yml` (`madeira log-inputs`) jen zaznamenává surové vstupy předpovědi pěti modelů do `ground_truth/forecast_inputs/` (fáze `eve` = večer předem, `morn` = 1–4 h před událostí); do skóre nevstupují, viz Q19 v `OPEN_QUESTIONS.md`.
 - GitHub spouští cron s odchylkou i desítek minut a po 60 dnech bez aktivity v repozitáři plánované běhy vypíná (stačí je znovu zapnout v záložce Actions).
 - V Actions není lokální cache `data/madeira.db`, proto se historie predikcí přebírá z předchozího `data.json`; hodnocení se čtou přímo z `ground_truth/ratings.json` (v repu).
