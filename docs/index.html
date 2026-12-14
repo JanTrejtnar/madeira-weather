@@ -187,6 +187,9 @@
         <div id="wx" class="mt-4 grid gap-4 sm:grid-cols-2"></div>
       </article>
 
+      <!-- podpora (Ko-fi): kontextově pod detailem předpovědi -->
+      <div data-kofi="card"></div>
+
       <!-- přepínač dní -->
       <div id="outlook-wrap">
         <h2 class="mb-2 mt-6 text-sm uppercase tracking-widest text-slate-400" data-i18n="outlook">Výhled</h2>
@@ -212,8 +215,10 @@
       <button id="install" type="button" data-i18n="install" class="mb-3 hidden rounded-lg border border-white/10 px-3 py-1.5 text-slate-300 transition hover:bg-white/10"></button>
       <p id="updated"></p>
       <p class="mt-1" data-i18n="disclaimer">Model: Open-Meteo. Orientační předpověď, ne záruka; před odjezdem zkontroluj aktuální stav.</p>
+      <div data-kofi="line" data-kofi-class="mt-3"></div>
     </footer>
   </main>
+  <script src="kofi.js" defer></script>
 
 <script>
 (() => {
