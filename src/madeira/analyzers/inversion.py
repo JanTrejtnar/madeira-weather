@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+import itertools
+
 from madeira.analyzers.features import SunriseFeatures
 from madeira.analyzers.scoring_utils import clamp, pw
 from madeira.domain.config import InversionConfig
 from madeira.domain.models import InversionAnalysis
 
 MOIST_RH = 85.0  # nad touto RH považujeme hladinu za "v oblačné vrstvě"
-LEVELS = (925, 850, 800, 700)
+# 825 hPa (≈ vrchol Arieira) mají jen některé modely (GFS) a produkční dotaz ji nestahuje; pak se ignoruje.
+LEVELS = (925, 850, 825, 800, 700)
 
 
 def _profile(f: SunriseFeatures) -> list[tuple[float, float]]:
@@ -39,7 +42,21 @@ def rh_aloft(f: SunriseFeatures) -> float | None:
 
 
 def summit_rh(f: SunriseFeatures) -> float | None:
-    """RH ve výšce vrcholu (f.summit_m), interpolovaná mezi hladinami 850 a 800 hPa (jinak 850/700)."""
+    """RH ve výšce vrcholu (f.summit_m), interpolovaná mezi hladinami 850 a 800 hPa (jinak 850/700).
+
+    Je-li k dispozici i 825 hPa (≈ 1 820 m, tedy přímo ve výšce Arieira), interpoluje se po výšce přes všechny dostupné
+    hladiny 850/825/800: profil nemusí být monotónní a lineární dopočet přes 825 hPa by vlhkou vrstvu u vrcholu minul."""
+    if f.z.get(825) is not None and f.rh.get(825) is not None:
+        pts = sorted(
+            (f.z[lv], f.rh[lv]) for lv in (850, 825, 800) if f.z.get(lv) is not None and f.rh.get(lv) is not None
+        )
+        if len(pts) >= 2:
+            if f.summit_m <= pts[0][0]:
+                return pts[0][1]
+            for (z0, r0), (z1, r1) in itertools.pairwise(pts):
+                if f.summit_m <= z1 and z1 != z0:
+                    return r0 + (r1 - r0) * (f.summit_m - z0) / (z1 - z0)
+            return pts[-1][1]
     for upper in (800, 700):
         z0, z1, r0, r1 = f.z.get(850), f.z.get(upper), f.rh.get(850), f.rh.get(upper)
         if None not in (z0, z1, r0, r1) and z1 != z0:

@@ -405,6 +405,20 @@ nemohly dolaďovat zpětně.
 5. **Hodnocení bez pozorování** (jako 3/12, 4/12 západy) se do vyhodnocení nezapočítají; verdikty odhadnuté z popisu se
    označí a počítají se zvlášť.
 
+**Stínový režim (b + c) zaveden 2026-12-14, bez vlivu na nasazené skóre.** `madeira shadow-score YYYY-MM-DD` složí ze zalogovaných
+řádků `ForecastBundle` každého modelu zvlášť a skóruje ho stejnými extraktory a vzorci jako produkce, **jen z hladin, které
+model skutečně vrací** (žádné doplňování z GFS). Hladina 825 hPa se použije jen tam, kde existuje (GFS): `summit_rh` se pak
+interpoluje po výšce přes 850/825/800 hPa a horní hranice vrstvy se hledá i mezi 850 a 825 hPa (`inversion.py`; produkční
+dotaz 825 hPa nestahuje, nasazené skóre se tím nemění, backtest 27/9/9 beze změny). Referenční `best_match` se přepočítá bez
+825 hPa a odpovídá nasazenému skóre (15/12 východ 9 %, západ 35 % = `forecast_log`). Agregace `min` a `mean` z ECMWF, ICON,
+GFS a Météo-France, vážená ztráta (falešné GO ×2,5) je v `shadow_score.evaluate`. První výsledek (15/12, `eve`): východ
+best_match 9, ECMWF 3, ICON 10, GFS 3, MF 16, min 3; západ best_match 35, ECMWF 39, ICON 35, **GFS 91**, MF 35, min 35.
+ECMWF nemá 800 hPa, jeho skóre se počítá z 850/700 hPa (fallback v `rh_aloft`/`summit_rh`) a je méně věrohodné.
+
+**Ověření provozu 2026-12-14:** ruční běh `log-inputs.yml` prošel (run 49358262687), commit bota `871aab2`, fáze `eve` se
+přepsala (ne zdvojila), cena 136,5 jednotky na běh. Po 2–3 automatických dnech porovnat `api_cost.jsonl` s reálnou spotřebou
+hlavní pipeline (jeden hlavní dotaz = 61,2; počet dotazů na běh je třeba doměřit).
+
 **Doporučené pořadí.** (1) Logovat vstupní profily do `forecast_log` (nulové riziko, umožní férový backtest). (2) H2: RH825 jako
 `summit_rh` (malá, splňuje (a)–(b), potvrzení 2 dny). (3) Rozptyl více modelů použít jako *nejistotu* (rozsah skóre a hláška
 „zkontroluj webkameru", Q16 D), ne jako změnu skóre, dokud nebude víc hodnocených dnů. (4) Dál sbírat pozorování (mlha ano/ne,
@@ -425,6 +439,14 @@ Fyzikálně jde o veto, ne o průměr.
 kolik dnů s dohledností < 2 km při jinak „čistém" profilu bylo skutečně mlha a kolik GO s dohledností < 2 km existuje
 (říjnová kalibrace: 10/10 měl dohlednost 0,7 km a byl GO, takže veto nemůže být jen podle `visibility` modelu).
 
+**Dodatek 2026-12-14 (dostupnost veličin).** `visibility` mají v Open-Meteo jen GFS (a tedy i `best_match`); ECMWF, ICON ani
+Météo-France ji nevracejí. Pravidlo pro mlhu na vrcholu proto nesmí stát jen na ní, ale na veličinách, které mají i jemnější
+modely: RH, teplota a rosný bod a vítr na výšce vrcholu (hladiny 850/825/800 hPa přes geopotenciální výšku). Data ale říkají,
+že GFS dohlednost **není šum**: AUC NO_GO × GO = 0,76 (27 východů; celé skóre 0,74), při dohlednosti < 2 km (9 dnů) bylo 7×
+NO_GO a 2× GO (10/10: 0,6 km, 6/12: 1,0 km). Je to tedy užitečný, ale nespolehlivý ukazatel jednoho modelu; veto by mělo
+kombinovat vlhkost u vrcholu s dohledností a ověřit se na zalogovaných produkčních datech. (Hodnota 0,61 z Q19 patří celému
+skóre přepočtenému z GFS profilu, ne dohlednosti.)
+
 ---
 
 ## Log rozhodnutí
@@ -441,3 +463,5 @@ kolik dnů s dohledností < 2 km při jinak „čistém" profilu bylo skutečně
 | 2026-12-14 | Q19 – analýza optimalizace predikce (hladina 825 hPa, více modelů, hindcast × provoz) | `OPEN`, bez změny modelu | Kandidát H2 (RH825 jako `summit_rh`) opraví 12/12 a 14/12 bez zhoršení; více modelů a logování vstupů navrženo. Čeká na rozhodnutí. |
 | 2026-12-14 | Q19 – logování vstupů (a) a pravidla vyhodnocení stínového multi-model skóre (d) | `DOHODNUTO`, zavedeno | `madeira log-inputs`, workflow `log-inputs.yml`; fáze `eve`/`morn` se nepřepisují; spotřeba 136,5 jednotky na běh. Kroky (b) 825 hPa jako výšková interpolace a (c) stínové skóre následují po ověření spotřeby. |
 | 2026-12-14 | Q20 – veto vrcholu v mlze (dohlednost/vlhkost jako limit) | `OPEN` (hypotéza) | Zapsáno, do skórování se nezasahuje. Pozor na 10/10: GO při dohlednosti modelu 0,7 km. |
+| 2026-12-14 | Q19 – stínový režim (b) 825 hPa po výšce a (c) multi-model `min`/`mean`, `madeira shadow-score` | `ZAVEDENO` (jen stín) | Nasazené skóre beze změny (backtest 27/9/9). Pravidla vyhodnocení zamčená výše; rozhodnutí o nasazení až po ≥ 20 nových hodnocených událostech. |
+| 2026-12-14 | Q20 – GFS `visibility` jako ukazatel mlhy | `WATCH` | AUC 0,76, ale jen GFS; veto musí stát i na RH/T/Td/větru ve výšce vrcholu. |

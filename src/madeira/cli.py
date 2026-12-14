@@ -21,6 +21,7 @@ from madeira.services import (
     forecast_log,
     mapdata,
     ratings,
+    shadow_score,
     story_image,
     story_renderer,
     webexport,
@@ -263,6 +264,31 @@ def log_inputs() -> None:
     n, headers = forecast_inputs.record()
     cost = headers.get("X-RateLimit-Cost", "?")
     console.print(f"Log vstupů: {n} řádků, cena dotazu {cost} z minutového limitu {headers.get('X-RateLimit-Limit', '?')}")
+
+
+@app.command("shadow-score")
+def shadow_score_cmd(
+    day: str = typer.Argument(..., help="Den události (YYYY-MM-DD) z ground_truth/forecast_inputs/"),
+) -> None:
+    """Stínové skóre z logu vstupů: každý model zvlášť, `min` a `mean` (Q19). Nic se nezapisuje ani nezobrazuje na webu."""
+    from datetime import date as _date
+
+    d = _date.fromisoformat(day)
+    table = Table(title=f"Stínové skóre {day}")
+    for col in ("událost", "fáze", "best_match", "ECMWF", "ICON", "GFS", "MF", "min", "mean", "verdikt(min)"):
+        table.add_column(col)
+    fmt = lambda v: "–" if v is None else f"{v:.0f}"
+    for event in ("sunrise", "sunset"):
+        for phase in ("eve", "morn"):
+            r = shadow_score.score_models(d, event, phase)
+            if all(v is None for v in r["scores"].values()):
+                continue
+            s = r["scores"]
+            table.add_row(
+                event, phase, fmt(s["best_match"]), fmt(s["ecmwf_ifs025"]), fmt(s["icon_seamless"]),
+                fmt(s["gfs_seamless"]), fmt(s["meteofrance_seamless"]), fmt(r["min"]), fmt(r["mean"]), r["verdict_min"] or "–",
+            )
+    console.print(table)
 
 
 @app.command("export-web")

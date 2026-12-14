@@ -107,7 +107,7 @@ def extract_sunset_features(
         def lvl(level: int, attr: str) -> float | None:
             return avg(lambda p: getattr(p.levels[level], attr) if level in p.levels else None)
 
-        levels = (925, 850, 800, 700)
+        levels = (925, 850, 825, 800, 700)  # 825 hPa jen z logu vstupů (stínový režim)
         profile = SimpleNamespace(
             z={lv: lvl(lv, "geopotential_height_m") for lv in levels},
             rh={lv: lvl(lv, "relative_humidity_pct") for lv in levels},
