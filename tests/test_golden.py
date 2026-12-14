@@ -43,6 +43,20 @@ MAX_ERROR = {
     (date(2026, 12, 6), "arieiro"): 2,  # model NO_GO 25 % (strop přelévání bez vrstvy mraků, Q1), skutečně pěkný
     (date(2026, 12, 6), "arieiro_sunset"): 0,
     (date(2026, 12, 7), "arieiro"): 1,  # model NO_GO 22 % (mlhová brána, vrstva 739 m pod vrcholem), skutečně maybe
+    (date(2026, 12, 7), "arieiro_sunset"): 0,
+    # Arieiro 8.–14. 12. (viz Q18 v OPEN_QUESTIONS.md): tři dny mlhy a model hlásí GO
+    (date(2026, 12, 8), "arieiro"): 0, (date(2026, 12, 8), "arieiro_sunset"): 0,
+    (date(2026, 12, 9), "arieiro"): 1,  # model MAYBE 66 %, vrchol jen 117 m nad odhadnutou vrstvou, skutečně mlha
+    (date(2026, 12, 9), "arieiro_sunset"): 2,  # model GO 78 %, skutečně mlha
+    (date(2026, 12, 10), "arieiro"): 2,  # model GO 89 %, vrchol 149 m nad odhadnutou vrstvou, skutečně mlha (jako 26/11)
+    (date(2026, 12, 10), "arieiro_sunset"): 2,
+    (date(2026, 12, 11), "arieiro"): 2,  # model GO 91 %, vrchol 143 m nad odhadnutou vrstvou, skutečně mlha
+    (date(2026, 12, 11), "arieiro_sunset"): 2,
+    (date(2026, 12, 12), "arieiro"): 2,  # model GO 95 %, žádná vrstva nenalezena, RH800 27 %, skutečně mlha (nevysvětleno)
+    (date(2026, 12, 12), "arieiro_sunset"): 0,
+    (date(2026, 12, 13), "arieiro"): 0,
+    (date(2026, 12, 13), "arieiro_sunset"): 1,  # model NO_GO 2 %, skutečně maybe (hodně mraků, občas hezký pohled)
+    (date(2026, 12, 14), "arieiro"): 2,  # model GO 90 %, dohlednost 1 km, skutečně hodně mraků (nevysvětleno)
 }
 
 
