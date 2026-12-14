@@ -312,14 +312,21 @@ nových nadhodnocení je „model GO/MAYBE, skutečně mlha"; stojí za nimi dva
 vrstvy (RH ≥ 85 %) lineární interpolací mezi 850 a 800 hPa. Ve všech čtyřech dnech je RH850 ≈ 98 % a RH800 jen 18–38 %:
 inverze leží někde v 500 m širokém intervalu 1 580–2 080 m a vrchol (1 818 m) je uprostřed. Interpolace dá horní hranici
 1 664–1 701 m, tedy vrchol 117–154 m nad ní, což je vzhledem k `DEFAULT_DECK_MARGIN_M` = 100 m plné skóre. Skutečně byla
-ve všech čtyřech dnech mlha. Žádný hodnocený den s rezervou do ~390 m nebyl GO (nejmenší rezerva u dne hodnoceného GO je 500 m, 30/11).
-Fyzikální odůvodnění: odhad horní hranice ze čtyř hladin má chybu stovky metrů, rezerva 100 m je proto nižší než
-nejistota odhadu. Zkoušené varianty (jen dočasně, v kódu nic nezměněno): rezerva 250 m s rampou 150 m nezhorší žádný
-hodnocený den (27 → 29 přesných), 9/12 východ opraví na NO_GO, 26/11, 10/12 a 11/12 posune z GO na MAYBE (stále o stupeň
-vedle) a západy 9/12–11/12 zlepší (GO → MAYBE/NO_GO). Širší varianta (rezerva 350 m) zhorší dva správné GO západy (30/11,
-5/12) a **nehodí se**. Nezávislé epizody jsou dvě (26/11 a 9.–11/12), dny 10/12 a 11/12 spolu souvisejí.
-Kritéria z CLAUDE.md (odůvodnění, žádné zhoršení, ≥ 2 nezávislé dny) jsou splněna, ale oprava je jen částečná a práh je
-vybrán z ~4 bodů, proto **čeká na schválení**, nic jsem nezměnil.
+ve všech čtyřech dnech mlha. Ve zlaté sadě (od 12/11) žádný den s rezervou do ~390 m nebyl GO (nejmenší rezerva u dne hodnoceného GO je 500 m, 30/11).
+**Pozor: kalibrační sada z října (`tests/fixtures/calibration_2026-10.json`) to vyvrací.** 10/10 (rezerva 145 m, RH 850/800 hPa
+95/45 %) a 11/10 (179 m, 95/36 %) byly skutečné GO („moře mraků"), tj. stejný podpis jako 26/11 a 9.–11/12 (98–99/18–38 %),
+které byly mlha. Teplotní profil, vítr, nárazy, oblačnost ani viditelnost je v datech modelu nerozliší. Šest dnů s tenkou
+rezervou: 2× GO (říjen), 4× mlha (listopad–prosinec).
+
+**A2. Zkoušené opravy (zatím nezavedeno, kód nezměněn).** (1) Rezerva 250 m / rampa 150 m: golden 27 → 29 přesných,
+nadhodnocení 9 → 7, žádný golden den se nezhorší, ALE 10/10 klesne z 70 na 44,6 % (GO → NO_GO) a 4 testy v
+`tests/test_analyzers.py` selžou (kalibrace 10.–12. 10., Bica, „clean inversion"). (2) Intervalový odhad: horní hranice leží
+kdekoli mezi saturovanou a suchou hladinou (850 → 800 hPa, ~500 m), skóre podle podílu intervalu pod vrcholem (~0,5).
+Fyzikálně poctivější (6 dnů ≈ 2 GO / 4 mlha, tedy ~50 %), ale zhorší 10/10 (70 → 44 %), 11/10 (91 → 62 %) a dva správné GO
+západy (30/11, 5/12: 82–83 → 51–56 %); opraví 26/11 a 9.–11/12 jen na MAYBE. **Závěr:** pro tyto dny není z dat modelu
+žádná rozlišující veličina; jakákoli oprava je „posun na MAYBE" a podle pravidla (b) z CLAUDE.md (žádný hodnocený den se
+nesmí zhoršit) ji nelze přijmout bez výjimky. Rozhodnutí je na uživateli. Levná alternativa: zobrazení nejistoty
+(Q16 D) – u tenké rezervy hlásit „nejisté, zkontroluj webkameru" bez změny skóre.
 
 **B. Dny bez nalezené vrstvy a bez stropu (12/12, 14/12).** Model hlásí GO 95 % a 90 %: RH800 27 % a 57 %, žádná vlhká
 vrstva, nízká oblačnost u vrcholu 0 %. Skutečnost: mlha (12/12) a hodně mraků (14/12). Vstupy v hindcastu tyto jevy
@@ -330,7 +337,7 @@ tj. nedostatek dat.
 **C. 13/12 západ (MAYBE, model 2 %).** Model: nízká oblačnost na vyhlídce 84 %, T − Td 1,5 °C, zataženo na západě.
 Popis „občas v mraku, občas moc hezký pohled" je hraniční a odhad verdiktu je nejistý; jeden den, beze změny.
 
-**Další kroky.** (1) Rozhodnout o variantě z A (rezerva 250 m / rampa 150 m). (2) Dál sbírat pozorování ve formátu mlha
+**Další kroky.** (1) Rozhodnout, zda pro tenkou rezervu přijmout výjimku z pravidla (b) (posun na MAYBE), nebo zvolit jen zobrazení nejistoty (A2). (2) Dál sbírat pozorování ve formátu mlha
 ano/ne, obzor na východě, vítr. (3) U B hlídat dny s dohledností < 2 km při suchém sloupci.
 
 ---
@@ -345,4 +352,4 @@ ano/ne, obzor na východě, vítr. (3) U B hlídat dny s dohledností < 2 km př
 | 2026-12-07 | Q16/Q17 sezónnost, pozorování 2.–7. 12. | `WATCH`, bez změny modelu | Uživatel schválil: žádný sezónní přepínač, prahy zůstávají univerzální; verdikty 24/11, 1/12, 4/12, 7/12 potvrzeny; západy 3., 4., 7. 12. zůstávají nehodnoceny. |
 | 2026-12-07 | Q16 D – zobrazení nejistoty („vlhko bez potvrzeného mraku → zkontroluj webkameru") | `TODO` (schváleno, neimplementováno) | Jen výstup, skóre ani backtest se nemění. Spouštěč: cap přelévání bez nalezené vrstvy (`spill_deck` bez mraku) nebo mlhová brána s vrstvou ≥ 500 m pod vrcholem. Provést jako samostatnou změnu s testem. |
 | 2026-12-07 | Formát ranních pozorování | `DOHODNUTO` | Odteď: mlha ano/ne, obzor na východě viditelný ano/ne, vítr (pocitově). Podklad pro hypotézu H1 (vítr) v Q16. |
-| 2026-12-14 | Q18 – pozorování 8.–14. 12. (osm nadhodnocení, mlha při vrstvě 120–150 m pod vrcholem) | `OPEN`, bez změny modelu | Kandidát: rezerva nad vrstvou 250 m / rampa 150 m (backtest bez zhoršení, částečná oprava). Čeká na schválení. 12/12 a 14/12 nevysvětleno. |
+| 2026-12-14 | Q18 – pozorování 8.–14. 12. (osm nadhodnocení, mlha při vrstvě 120–150 m pod vrcholem) | `OPEN`, bez změny modelu | Zkoušeno: rezerva 250 m / rampa 150 m i intervalový odhad horní hranice; obě zhorší říjnové GO dny 10/10 a 11/10 (kalibrační sada), proto **nezavedeno**. Q18 A2. 12/12 a 14/12 nevysvětleno. |
