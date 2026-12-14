@@ -2,17 +2,19 @@
  *
  * Použití: do stránky vložit <div data-kofi="card|line"></div> (volitelně data-kofi-msg-cs/-en, data-kofi-cta-cs/-en)
  * a načíst <script src="kofi.js" defer></script>. Jazyk se bere z <html lang> a při jeho změně (přepínač CZ/EN) se text přepíše sám.
- * Varianty: "card" = čistá karta s jemným ohraničením (kontextové místo), "line" = jedna malá řádka do patičky.
+ * Varianty: "card" = čistá karta s jemným ohraničením (kontextové místo), "line" = jedna malá řádka do patičky
+ * ({author} v textu je odkaz na autorovy stránky), "icon" = malé čtvercové tlačítko s hrníčkem do záhlaví.
  * Akcentní barva se přebírá z proměnné --acc stránky (oranžová východ / fialová západ), jinak jantarová. */
 (() => {
   const URL = "https://ko-fi.com/jantrejtnar";
+  const SITE = "https://www.jantrejtnar.cz"; // autorovy stránky: v patičce je jméno autora odkaz sem
   const DEFAULTS = {
     card: {
-      msg: { cs: "Pomohla vám předpověď nad mraky? Pozvěte mě na Bicu ☕", en: "Enjoyed the sunrise above the clouds? Buy me a Bica ☕" },
+      msg: { cs: "Pomohla vám předpověď nad mraky? Pozvěte mě na Ponchu 🍹", en: "Enjoyed the sunrise above the clouds? Buy me a Poncha 🍹" },
       cta: { cs: "Podpořit na Ko-fi", en: "Support on Ko-fi" },
     },
     line: {
-      msg: { cs: "Vytvořil Jan sám ·", en: "Built solo by Jan ·" },
+      msg: { cs: "Vytvořil {author} sám ·", en: "Built solo by {author} ·" },
       cta: { cs: "Podpořte tenhle bezplatný projekt na Ko-fi ☕", en: "Support this free project on Ko-fi ☕" },
     },
   };
@@ -34,8 +36,19 @@
   const pick = (o) => o[document.documentElement.lang === "cs" ? "cs" : "en"];
 
   function render(host) {
-    const variant = host.dataset.kofi === "line" ? "line" : "card";
-    const d = DEFAULTS[variant], l = document.documentElement.lang === "cs" ? "cs" : "en";
+    const variant = host.dataset.kofi === "line" ? "line" : host.dataset.kofi === "icon" ? "icon" : "card";
+    const l = document.documentElement.lang === "cs" ? "cs" : "en";
+    if (variant === "icon") {
+      const a = document.createElement("a");
+      a.href = URL; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.className = "kofi-card flex h-[34px] w-[34px] items-center justify-center rounded-xl border border-white/15 acc-200";
+      a.title = a.ariaLabel = l === "cs" ? "Podpořit na Ko-fi" : "Support on Ko-fi";
+      a.innerHTML = CUP;
+      host.className = "shrink-0";
+      host.replaceChildren(a);
+      return;
+    }
+    const d = DEFAULTS[variant];
     const msg = host.dataset["kofiMsg" + (l === "cs" ? "Cs" : "En")] || pick(d.msg);
     const cta = host.dataset["kofiCta" + (l === "cs" ? "Cs" : "En")] || pick(d.cta);
     const a = document.createElement("a");
@@ -45,7 +58,13 @@
       host.className = "kofi-line flex flex-wrap items-center gap-x-1.5 text-xs text-slate-500 " + (host.dataset.kofiClass || "");
       a.className = "inline-flex min-h-8 items-center rounded font-medium text-slate-400 transition-colors";
       a.textContent = cta;
-      host.replaceChildren(text(msg), a);
+      const [before, after] = msg.split("{author}");
+      if (after === undefined) return host.replaceChildren(text(msg), a);
+      const me = document.createElement("a");
+      me.href = SITE; me.target = "_blank"; me.rel = "noopener";
+      me.textContent = "Jan";
+      me.className = "text-slate-400 transition-colors";
+      host.replaceChildren(text(before), me, text(after), a);
       return;
     }
     host.className = host.dataset.kofiClass || "";
