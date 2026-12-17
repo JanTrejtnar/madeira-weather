@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T17:57:00+00:00",
-  "generated_local": "2026-12-17T17:57:00+00:00",
+  "generated_at": "2026-12-17T19:12:11+00:00",
+  "generated_local": "2026-12-17T19:12:11+00:00",
   "timezone": "Atlantic/Madeira",
   "today": "2026-12-17",
   "model": "best_match",
@@ -20,13 +20,13 @@
     "07:00",
     "07:30"
   ],
-  "sunset_webcam_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/pico-do-arieiro/2026-12-16/18_00.jpg",
-  "sunset_webcam_date": "2026-12-16",
-  "sunset_webcam_day": "yesterday",
+  "sunset_webcam_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/pico-do-arieiro/2026-12-17/18_00.jpg",
+  "sunset_webcam_date": "2026-12-17",
+  "sunset_webcam_day": "today",
   "sunset_webcam_time": "18:00",
   "sunset_webcam_urls": [
-    "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/pico-do-arieiro/2026-12-16/18_00.jpg",
-    "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/pico-do-arieiro/2026-12-16/18_30.jpg"
+    "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/pico-do-arieiro/2026-12-17/18_00.jpg",
+    "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/pico-do-arieiro/2026-12-17/18_30.jpg"
   ],
   "sunset_webcam_times": [
     "18:00",
@@ -236,8 +236,8 @@
         "verdict": "NO_GO",
         "score_pct": 12,
         "score_range": [
-          7,
-          17
+          8,
+          18
         ],
         "confidence": "HIGH",
         "horizon_low_cloud_pct": 75,
@@ -276,44 +276,43 @@
         "elevation_m": 312,
         "webcam_url": null,
         "derived_from": null,
-        "date": "2026-12-17",
-        "sunset": "18:04",
+        "date": "2026-12-18",
+        "sunset": "18:05",
         "verdict": "NO_GO",
-        "score_pct": 14,
+        "score_pct": 8,
         "score_range": [
-          9,
-          19
+          2,
+          12
         ],
         "confidence": "HIGH",
-        "horizon_low_cloud_pct": 53,
-        "canvas_cloud_pct": 29,
+        "horizon_low_cloud_pct": 74,
+        "canvas_cloud_pct": 2,
         "wind_kmh": 9,
-        "gust_kmh": 40,
-        "wind_dir_deg": 329,
-        "visibility_km": 8,
+        "gust_kmh": 35,
+        "wind_dir_deg": 30,
+        "visibility_km": 11,
         "precip_mm": 0.0,
-        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 14 %. Největší problém jsou nízké mraky na obzoru.",
+        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 8 %. Největší problém jsou nízké mraky na obzoru.",
         "problem": "horizon",
         "weakest": "horizon_clarity",
         "warnings": [
-          "Nízké mraky na západním obzoru (53 %) mohou zakrýt slunce.",
-          "Snížená dohlednost (8 km).",
-          "Zataženo nízkou/střední oblačností na západě – slunce nebude vidět."
+          "Nízké mraky na západním obzoru (74 %) mohou zakrýt slunce.",
+          "Snížená dohlednost (11 km)."
         ],
         "alerts": [
           {
             "code": "horizon",
-            "value": 53
+            "value": 74
           },
           {
             "code": "visibility",
-            "value": 8
+            "value": 11
           }
         ],
-        "sun_azimuth_deg": 243,
+        "sun_azimuth_deg": 242,
         "terrain_cutoff_deg": 0.0,
-        "target_date": "2026-12-17",
-        "relative": "today"
+        "target_date": "2026-12-18",
+        "relative": "tomorrow"
       },
       {
         "key": "cristo_rei",
@@ -324,29 +323,39 @@
         "elevation_m": 180,
         "webcam_url": null,
         "derived_from": null,
-        "date": "2026-12-17",
-        "sunset": "18:03",
-        "verdict": "GO",
-        "score_pct": 86,
+        "date": "2026-12-18",
+        "sunset": "18:04",
+        "verdict": "NO_GO",
+        "score_pct": 10,
         "score_range": [
-          81,
-          91
+          5,
+          15
         ],
         "confidence": "HIGH",
-        "horizon_low_cloud_pct": 8,
-        "canvas_cloud_pct": 28,
-        "wind_kmh": 5,
-        "gust_kmh": 18,
-        "wind_dir_deg": 162,
-        "visibility_km": 38,
+        "horizon_low_cloud_pct": 60,
+        "canvas_cloud_pct": 0,
+        "wind_kmh": 7,
+        "gust_kmh": 20,
+        "wind_dir_deg": 201,
+        "visibility_km": 10,
         "precip_mm": 0.0,
-        "summary_cs": "Západ slunce vypadá slibně. Skóre 86 %.",
-        "problem": null,
-        "weakest": null,
+        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 10 %. Největší problém jsou nízké mraky na obzoru.",
+        "problem": "horizon",
+        "weakest": "horizon_clarity",
         "warnings": [
-          "Slunce zapadne za terén (1.5° nad obzorem) dřív než nad mořem."
+          "Slunce zapadne za terén (1.5° nad obzorem) dřív než nad mořem.",
+          "Nízké mraky na západním obzoru (60 %) mohou zakrýt slunce.",
+          "Snížená dohlednost (10 km)."
         ],
         "alerts": [
+          {
+            "code": "horizon",
+            "value": 60
+          },
+          {
+            "code": "visibility",
+            "value": 10
+          },
           {
             "code": "terrain",
             "value": 1.5
@@ -354,8 +363,8 @@
         ],
         "sun_azimuth_deg": 243,
         "terrain_cutoff_deg": 1.5,
-        "target_date": "2026-12-17",
-        "relative": "today"
+        "target_date": "2026-12-18",
+        "relative": "tomorrow"
       },
       {
         "key": "arieiro_sunset",
@@ -366,27 +375,28 @@
         "elevation_m": 1818,
         "webcam_url": "https://www.netmadeira.com/webcams-madeira/pico-do-arieiro",
         "derived_from": null,
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "sunset": "18:04",
         "verdict": "NO_GO",
-        "score_pct": 3,
+        "score_pct": 1,
         "score_range": [
           0,
-          8
+          6
         ],
         "confidence": "HIGH",
-        "horizon_low_cloud_pct": 49,
-        "canvas_cloud_pct": 8,
-        "wind_kmh": 7,
-        "gust_kmh": 42,
-        "wind_dir_deg": 348,
-        "visibility_km": 15,
+        "horizon_low_cloud_pct": 80,
+        "canvas_cloud_pct": 0,
+        "wind_kmh": 8,
+        "gust_kmh": 44,
+        "wind_dir_deg": 354,
+        "visibility_km": 11,
         "precip_mm": 0.0,
-        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 3 %. Největší problém je mlha/mrak na vrcholu.",
+        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 1 %. Největší problém je mlha/mrak na vrcholu.",
         "problem": "fog",
         "weakest": "horizon_clarity",
         "warnings": [
-          "Nízké mraky na západním obzoru (49 %) mohou zakrýt slunce.",
+          "Nízké mraky na západním obzoru (80 %) mohou zakrýt slunce.",
+          "Snížená dohlednost (11 km).",
           "Zataženo nízkou/střední oblačností na západě – slunce nebude vidět.",
           "Vrchol bude pravděpodobně v mraku/mlze."
         ],
@@ -396,13 +406,17 @@
           },
           {
             "code": "horizon",
-            "value": 49
+            "value": 80
+          },
+          {
+            "code": "visibility",
+            "value": 11
           }
         ],
-        "sun_azimuth_deg": 243,
+        "sun_azimuth_deg": 242,
         "terrain_cutoff_deg": 0.0,
-        "target_date": "2026-12-17",
-        "relative": "today"
+        "target_date": "2026-12-18",
+        "relative": "tomorrow"
       },
       {
         "key": "pico_ruivo_sunset",
@@ -413,37 +427,47 @@
         "elevation_m": 1862,
         "webcam_url": null,
         "derived_from": "arieiro",
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "sunset": "18:04",
         "verdict": "NO_GO",
-        "score_pct": 11,
+        "score_pct": 1,
         "score_range": [
-          6,
-          16
+          0,
+          6
         ],
         "confidence": "HIGH",
-        "horizon_low_cloud_pct": 15,
-        "canvas_cloud_pct": 14,
-        "wind_kmh": 7,
-        "gust_kmh": 42,
-        "wind_dir_deg": 348,
-        "visibility_km": 15,
+        "horizon_low_cloud_pct": 66,
+        "canvas_cloud_pct": 1,
+        "wind_kmh": 8,
+        "gust_kmh": 44,
+        "wind_dir_deg": 354,
+        "visibility_km": 11,
         "precip_mm": 0.0,
-        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 11 %. Největší problém je mlha/mrak na vrcholu.",
+        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 1 %. Největší problém je mlha/mrak na vrcholu.",
         "problem": "fog",
-        "weakest": "low_cloud_penalty",
+        "weakest": "horizon_clarity",
         "warnings": [
+          "Nízké mraky na západním obzoru (66 %) mohou zakrýt slunce.",
+          "Snížená dohlednost (11 km).",
           "Vrchol bude pravděpodobně v mraku/mlze."
         ],
         "alerts": [
           {
             "code": "fog"
+          },
+          {
+            "code": "horizon",
+            "value": 66
+          },
+          {
+            "code": "visibility",
+            "value": 11
           }
         ],
-        "sun_azimuth_deg": 243,
+        "sun_azimuth_deg": 242,
         "terrain_cutoff_deg": 0.0,
-        "target_date": "2026-12-17",
-        "relative": "today"
+        "target_date": "2026-12-18",
+        "relative": "tomorrow"
       }
     ]
   },
@@ -1636,8 +1660,8 @@
         "verdict": "NO_GO",
         "score": 12,
         "score_range": [
-          7,
-          17
+          8,
+          18
         ],
         "confidence": "HIGH",
         "cloud_sea": null,
@@ -1885,39 +1909,39 @@
       "elevation_m": 312
     },
     "webcam_url": null,
-    "date": "2026-12-17",
-    "target_date": "2026-12-17",
-    "relative": "today",
-    "time": "18:04",
+    "date": "2026-12-18",
+    "target_date": "2026-12-18",
+    "relative": "tomorrow",
+    "time": "18:05",
     "verdict": "NO_GO",
-    "score": 14,
+    "score": 8,
     "score_range": [
-      9,
-      19
+      2,
+      12
     ],
     "confidence": "HIGH",
     "cloud_sea": null,
     "wind": {
       "kmh": 9,
-      "gust_kmh": 40,
-      "dir_deg": 329
+      "gust_kmh": 35,
+      "dir_deg": 30
     },
     "clouds_canvas": {
-      "pct": 29
+      "pct": 2
     },
-    "horizon_low_cloud_pct": 53,
-    "visibility_km": 8,
-    "summary": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 14 %. Největší problém jsou nízké mraky na obzoru.",
+    "horizon_low_cloud_pct": 74,
+    "visibility_km": 11,
+    "summary": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 8 %. Největší problém jsou nízké mraky na obzoru.",
     "problem": "horizon",
     "weakest": "horizon_clarity",
     "alerts": [
       {
         "code": "horizon",
-        "value": 53
+        "value": 74
       },
       {
         "code": "visibility",
-        "value": 8
+        "value": 11
       }
     ],
     "history": [
@@ -2143,39 +2167,39 @@
           "elevation_m": 312
         },
         "webcam_url": null,
-        "date": "2026-12-17",
-        "target_date": "2026-12-17",
-        "relative": "today",
-        "time": "18:04",
+        "date": "2026-12-18",
+        "target_date": "2026-12-18",
+        "relative": "tomorrow",
+        "time": "18:05",
         "verdict": "NO_GO",
-        "score": 14,
+        "score": 8,
         "score_range": [
-          9,
-          19
+          2,
+          12
         ],
         "confidence": "HIGH",
         "cloud_sea": null,
         "wind": {
           "kmh": 9,
-          "gust_kmh": 40,
-          "dir_deg": 329
+          "gust_kmh": 35,
+          "dir_deg": 30
         },
         "clouds_canvas": {
-          "pct": 29
+          "pct": 2
         },
-        "horizon_low_cloud_pct": 53,
-        "visibility_km": 8,
-        "summary": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 14 %. Největší problém jsou nízké mraky na obzoru.",
+        "horizon_low_cloud_pct": 74,
+        "visibility_km": 11,
+        "summary": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 8 %. Největší problém jsou nízké mraky na obzoru.",
         "problem": "horizon",
         "weakest": "horizon_clarity",
         "alerts": [
           {
             "code": "horizon",
-            "value": 53
+            "value": 74
           },
           {
             "code": "visibility",
-            "value": 8
+            "value": 11
           }
         ],
         "history": [
@@ -2401,32 +2425,40 @@
           "elevation_m": 180
         },
         "webcam_url": null,
-        "date": "2026-12-17",
-        "target_date": "2026-12-17",
-        "relative": "today",
-        "time": "18:03",
-        "verdict": "GO",
-        "score": 86,
+        "date": "2026-12-18",
+        "target_date": "2026-12-18",
+        "relative": "tomorrow",
+        "time": "18:04",
+        "verdict": "NO_GO",
+        "score": 10,
         "score_range": [
-          81,
-          91
+          5,
+          15
         ],
         "confidence": "HIGH",
         "cloud_sea": null,
         "wind": {
-          "kmh": 5,
-          "gust_kmh": 18,
-          "dir_deg": 162
+          "kmh": 7,
+          "gust_kmh": 20,
+          "dir_deg": 201
         },
         "clouds_canvas": {
-          "pct": 28
+          "pct": 0
         },
-        "horizon_low_cloud_pct": 8,
-        "visibility_km": 38,
-        "summary": "Západ slunce vypadá slibně. Skóre 86 %.",
-        "problem": null,
-        "weakest": null,
+        "horizon_low_cloud_pct": 60,
+        "visibility_km": 10,
+        "summary": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 10 %. Největší problém jsou nízké mraky na obzoru.",
+        "problem": "horizon",
+        "weakest": "horizon_clarity",
         "alerts": [
+          {
+            "code": "horizon",
+            "value": 60
+          },
+          {
+            "code": "visibility",
+            "value": 10
+          },
           {
             "code": "terrain",
             "value": 1.5
@@ -2655,29 +2687,29 @@
           "elevation_m": 1818
         },
         "webcam_url": "https://www.netmadeira.com/webcams-madeira/pico-do-arieiro",
-        "date": "2026-12-17",
-        "target_date": "2026-12-17",
-        "relative": "today",
+        "date": "2026-12-18",
+        "target_date": "2026-12-18",
+        "relative": "tomorrow",
         "time": "18:04",
         "verdict": "NO_GO",
-        "score": 3,
+        "score": 1,
         "score_range": [
           0,
-          8
+          6
         ],
         "confidence": "HIGH",
         "cloud_sea": null,
         "wind": {
-          "kmh": 7,
-          "gust_kmh": 42,
-          "dir_deg": 348
+          "kmh": 8,
+          "gust_kmh": 44,
+          "dir_deg": 354
         },
         "clouds_canvas": {
-          "pct": 8
+          "pct": 0
         },
-        "horizon_low_cloud_pct": 49,
-        "visibility_km": 15,
-        "summary": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 3 %. Největší problém je mlha/mrak na vrcholu.",
+        "horizon_low_cloud_pct": 80,
+        "visibility_km": 11,
+        "summary": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 1 %. Největší problém je mlha/mrak na vrcholu.",
         "problem": "fog",
         "weakest": "horizon_clarity",
         "alerts": [
@@ -2686,7 +2718,11 @@
           },
           {
             "code": "horizon",
-            "value": 49
+            "value": 80
+          },
+          {
+            "code": "visibility",
+            "value": 11
           }
         ],
         "history": [
@@ -2982,34 +3018,42 @@
           "elevation_m": 1862
         },
         "webcam_url": null,
-        "date": "2026-12-17",
-        "target_date": "2026-12-17",
-        "relative": "today",
+        "date": "2026-12-18",
+        "target_date": "2026-12-18",
+        "relative": "tomorrow",
         "time": "18:04",
         "verdict": "NO_GO",
-        "score": 11,
+        "score": 1,
         "score_range": [
-          6,
-          16
+          0,
+          6
         ],
         "confidence": "HIGH",
         "cloud_sea": null,
         "wind": {
-          "kmh": 7,
-          "gust_kmh": 42,
-          "dir_deg": 348
+          "kmh": 8,
+          "gust_kmh": 44,
+          "dir_deg": 354
         },
         "clouds_canvas": {
-          "pct": 14
+          "pct": 1
         },
-        "horizon_low_cloud_pct": 15,
-        "visibility_km": 15,
-        "summary": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 11 %. Největší problém je mlha/mrak na vrcholu.",
+        "horizon_low_cloud_pct": 66,
+        "visibility_km": 11,
+        "summary": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 1 %. Největší problém je mlha/mrak na vrcholu.",
         "problem": "fog",
-        "weakest": "low_cloud_penalty",
+        "weakest": "horizon_clarity",
         "alerts": [
           {
             "code": "fog"
+          },
+          {
+            "code": "horizon",
+            "value": 66
+          },
+          {
+            "code": "visibility",
+            "value": 11
           }
         ],
         "history": [
@@ -3902,8 +3946,8 @@
         "verdict": "NO_GO",
         "score_pct": 12,
         "score_range": [
-          7,
-          17
+          8,
+          18
         ],
         "confidence": "HIGH",
         "horizon_low_cloud_pct": 75,
@@ -4079,77 +4123,13 @@
     ],
     "ponta_do_pargo": [
       {
-        "date": "2026-12-17",
-        "sunset": "18:04",
-        "verdict": "NO_GO",
-        "score_pct": 14,
-        "score_range": [
-          9,
-          19
-        ],
-        "confidence": "HIGH",
-        "horizon_low_cloud_pct": 53,
-        "canvas_cloud_pct": 29,
-        "wind_kmh": 9,
-        "gust_kmh": 40,
-        "wind_dir_deg": 329,
-        "visibility_km": 8,
-        "precip_mm": 0.0,
-        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 14 %. Největší problém jsou nízké mraky na obzoru.",
-        "problem": "horizon",
-        "weakest": "horizon_clarity",
-        "warnings": [
-          "Nízké mraky na západním obzoru (53 %) mohou zakrýt slunce.",
-          "Snížená dohlednost (8 km).",
-          "Zataženo nízkou/střední oblačností na západě – slunce nebude vidět."
-        ],
-        "alerts": [
-          {
-            "code": "horizon",
-            "value": 53
-          },
-          {
-            "code": "visibility",
-            "value": 8
-          }
-        ],
-        "sun_azimuth_deg": 243,
-        "terrain_cutoff_deg": 0.0,
-        "target_date": "2026-12-17",
-        "relative": "today",
-        "weather": {
-          "funchal": {
-            "rain": "none",
-            "rain_mm": 0.0,
-            "rain_prob_pct": 5,
-            "rain_from": null,
-            "rain_to": null,
-            "sky": "cloudy",
-            "temp_min_c": 16,
-            "temp_max_c": 18,
-            "gust_max_kmh": 22
-          },
-          "ponta_do_pargo": {
-            "rain": "drizzle",
-            "rain_mm": 0.9,
-            "rain_prob_pct": 58,
-            "rain_from": 20,
-            "rain_to": 21,
-            "sky": "cloudy",
-            "temp_min_c": 14,
-            "temp_max_c": 16,
-            "gust_max_kmh": 42
-          }
-        }
-      },
-      {
         "date": "2026-12-18",
         "sunset": "18:05",
         "verdict": "NO_GO",
-        "score_pct": 9,
+        "score_pct": 8,
         "score_range": [
-          4,
-          14
+          2,
+          12
         ],
         "confidence": "HIGH",
         "horizon_low_cloud_pct": 74,
@@ -4159,7 +4139,7 @@
         "wind_dir_deg": 30,
         "visibility_km": 11,
         "precip_mm": 0.0,
-        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 9 %. Největší problém jsou nízké mraky na obzoru.",
+        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 8 %. Největší problém jsou nízké mraky na obzoru.",
         "problem": "horizon",
         "weakest": "horizon_clarity",
         "warnings": [
@@ -4262,67 +4242,60 @@
             "gust_max_kmh": 48
           }
         }
-      }
-    ],
-    "cristo_rei": [
+      },
       {
-        "date": "2026-12-17",
-        "sunset": "18:03",
-        "verdict": "GO",
-        "score_pct": 86,
+        "date": "2026-12-20",
+        "sunset": "18:06",
+        "verdict": "MAYBE",
+        "score_pct": 66,
         "score_range": [
-          81,
-          91
+          56,
+          76
         ],
-        "confidence": "HIGH",
-        "horizon_low_cloud_pct": 8,
-        "canvas_cloud_pct": 28,
-        "wind_kmh": 5,
-        "gust_kmh": 18,
-        "wind_dir_deg": 162,
-        "visibility_km": 38,
+        "confidence": "MEDIUM",
+        "horizon_low_cloud_pct": 21,
+        "canvas_cloud_pct": 0,
+        "wind_kmh": 21,
+        "gust_kmh": 50,
+        "wind_dir_deg": 62,
+        "visibility_km": 35,
         "precip_mm": 0.0,
-        "summary_cs": "Západ slunce vypadá slibně. Skóre 86 %.",
+        "summary_cs": "Hazard, výsledek je nejistý. Skóre 66 %. Nejslabší stránka: vítr (nárazy 50 km/h).",
         "problem": null,
-        "weakest": null,
-        "warnings": [
-          "Slunce zapadne za terén (1.5° nad obzorem) dřív než nad mořem."
-        ],
-        "alerts": [
-          {
-            "code": "terrain",
-            "value": 1.5
-          }
-        ],
-        "sun_azimuth_deg": 243,
-        "terrain_cutoff_deg": 1.5,
-        "target_date": "2026-12-17",
-        "relative": "today",
+        "weakest": "wind_comfort",
+        "warnings": [],
+        "alerts": [],
+        "sun_azimuth_deg": 242,
+        "terrain_cutoff_deg": 0.0,
+        "target_date": "2026-12-20",
+        "relative": null,
         "weather": {
           "funchal": {
             "rain": "none",
             "rain_mm": 0.0,
-            "rain_prob_pct": 5,
+            "rain_prob_pct": 0,
             "rain_from": null,
             "rain_to": null,
-            "sky": "cloudy",
+            "sky": "clear",
             "temp_min_c": 16,
-            "temp_max_c": 18,
-            "gust_max_kmh": 22
+            "temp_max_c": 20,
+            "gust_max_kmh": 29
           },
-          "cristo_rei": {
+          "ponta_do_pargo": {
             "rain": "none",
             "rain_mm": 0.0,
-            "rain_prob_pct": 3,
+            "rain_prob_pct": 0,
             "rain_from": null,
             "rain_to": null,
-            "sky": "cloudy",
-            "temp_min_c": 14,
+            "sky": "partly",
+            "temp_min_c": 15,
             "temp_max_c": 17,
-            "gust_max_kmh": 22
+            "gust_max_kmh": 60
           }
         }
-      },
+      }
+    ],
+    "cristo_rei": [
       {
         "date": "2026-12-18",
         "sunset": "18:04",
@@ -4448,72 +4421,72 @@
             "gust_max_kmh": 26
           }
         }
-      }
-    ],
-    "arieiro_sunset": [
+      },
       {
-        "date": "2026-12-17",
-        "sunset": "18:04",
+        "date": "2026-12-20",
+        "sunset": "18:05",
         "verdict": "NO_GO",
-        "score_pct": 3,
+        "score_pct": 18,
         "score_range": [
-          0,
-          8
+          8,
+          28
         ],
-        "confidence": "HIGH",
-        "horizon_low_cloud_pct": 49,
-        "canvas_cloud_pct": 8,
-        "wind_kmh": 7,
-        "gust_kmh": 42,
-        "wind_dir_deg": 348,
-        "visibility_km": 15,
+        "confidence": "MEDIUM",
+        "horizon_low_cloud_pct": 56,
+        "canvas_cloud_pct": 0,
+        "wind_kmh": 10,
+        "gust_kmh": 28,
+        "wind_dir_deg": 54,
+        "visibility_km": 39,
         "precip_mm": 0.0,
-        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 3 %. Největší problém je mlha/mrak na vrcholu.",
-        "problem": "fog",
+        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 18 %. Největší problém jsou nízké mraky na obzoru.",
+        "problem": "horizon",
         "weakest": "horizon_clarity",
         "warnings": [
-          "Nízké mraky na západním obzoru (49 %) mohou zakrýt slunce.",
-          "Zataženo nízkou/střední oblačností na západě – slunce nebude vidět.",
-          "Vrchol bude pravděpodobně v mraku/mlze."
+          "Slunce zapadne za terén (1.5° nad obzorem) dřív než nad mořem.",
+          "Nízké mraky na západním obzoru (56 %) mohou zakrýt slunce."
         ],
         "alerts": [
           {
-            "code": "fog"
+            "code": "horizon",
+            "value": 56
           },
           {
-            "code": "horizon",
-            "value": 49
+            "code": "terrain",
+            "value": 1.5
           }
         ],
-        "sun_azimuth_deg": 243,
-        "terrain_cutoff_deg": 0.0,
-        "target_date": "2026-12-17",
-        "relative": "today",
+        "sun_azimuth_deg": 242,
+        "terrain_cutoff_deg": 1.5,
+        "target_date": "2026-12-20",
+        "relative": null,
         "weather": {
           "funchal": {
             "rain": "none",
             "rain_mm": 0.0,
-            "rain_prob_pct": 5,
+            "rain_prob_pct": 0,
             "rain_from": null,
             "rain_to": null,
-            "sky": "cloudy",
+            "sky": "clear",
             "temp_min_c": 16,
-            "temp_max_c": 18,
-            "gust_max_kmh": 22
+            "temp_max_c": 20,
+            "gust_max_kmh": 29
           },
-          "arieiro": {
+          "cristo_rei": {
             "rain": "none",
             "rain_mm": 0.0,
-            "rain_prob_pct": 20,
+            "rain_prob_pct": 0,
             "rain_from": null,
             "rain_to": null,
-            "sky": "cloudy",
-            "temp_min_c": 3,
-            "temp_max_c": 7,
-            "gust_max_kmh": 46
+            "sky": "clear",
+            "temp_min_c": 15,
+            "temp_max_c": 19,
+            "gust_max_kmh": 29
           }
         }
-      },
+      }
+    ],
+    "arieiro_sunset": [
       {
         "date": "2026-12-18",
         "sunset": "18:04",
@@ -4635,66 +4608,60 @@
             "gust_max_kmh": 57
           }
         }
-      }
-    ],
-    "pico_ruivo_sunset": [
+      },
       {
-        "date": "2026-12-17",
-        "sunset": "18:04",
-        "verdict": "NO_GO",
-        "score_pct": 11,
+        "date": "2026-12-20",
+        "sunset": "18:05",
+        "verdict": "GO",
+        "score_pct": 81,
         "score_range": [
-          6,
-          16
+          71,
+          91
         ],
-        "confidence": "HIGH",
-        "horizon_low_cloud_pct": 15,
-        "canvas_cloud_pct": 14,
-        "wind_kmh": 7,
-        "gust_kmh": 42,
-        "wind_dir_deg": 348,
-        "visibility_km": 15,
+        "confidence": "MEDIUM",
+        "horizon_low_cloud_pct": 5,
+        "canvas_cloud_pct": 0,
+        "wind_kmh": 12,
+        "gust_kmh": 50,
+        "wind_dir_deg": 13,
+        "visibility_km": 32,
         "precip_mm": 0.0,
-        "summary_cs": "Dnes to nevypadá na západ, který by stál za cestu. Skóre 11 %. Největší problém je mlha/mrak na vrcholu.",
-        "problem": "fog",
-        "weakest": "low_cloud_penalty",
-        "warnings": [
-          "Vrchol bude pravděpodobně v mraku/mlze."
-        ],
-        "alerts": [
-          {
-            "code": "fog"
-          }
-        ],
-        "sun_azimuth_deg": 243,
+        "summary_cs": "Západ slunce vypadá slibně. Skóre 81 %. Nejslabší stránka: vítr (nárazy 50 km/h).",
+        "problem": null,
+        "weakest": "wind_comfort",
+        "warnings": [],
+        "alerts": [],
+        "sun_azimuth_deg": 242,
         "terrain_cutoff_deg": 0.0,
-        "target_date": "2026-12-17",
-        "relative": "today",
+        "target_date": "2026-12-20",
+        "relative": null,
         "weather": {
           "funchal": {
             "rain": "none",
             "rain_mm": 0.0,
-            "rain_prob_pct": 5,
+            "rain_prob_pct": 0,
             "rain_from": null,
             "rain_to": null,
-            "sky": "cloudy",
+            "sky": "clear",
             "temp_min_c": 16,
-            "temp_max_c": 18,
-            "gust_max_kmh": 22
+            "temp_max_c": 20,
+            "gust_max_kmh": 29
           },
-          "pico_ruivo": {
+          "arieiro": {
             "rain": "none",
             "rain_mm": 0.0,
-            "rain_prob_pct": 20,
+            "rain_prob_pct": 0,
             "rain_from": null,
             "rain_to": null,
-            "sky": "cloudy",
-            "temp_min_c": 3,
-            "temp_max_c": 6,
-            "gust_max_kmh": 46
+            "sky": "partly",
+            "temp_min_c": 4,
+            "temp_max_c": 8,
+            "gust_max_kmh": 58
           }
         }
-      },
+      }
+    ],
+    "pico_ruivo_sunset": [
       {
         "date": "2026-12-18",
         "sunset": "18:04",
@@ -4813,6 +4780,57 @@
             "temp_min_c": 6,
             "temp_max_c": 9,
             "gust_max_kmh": 57
+          }
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "sunset": "18:05",
+        "verdict": "GO",
+        "score_pct": 81,
+        "score_range": [
+          71,
+          91
+        ],
+        "confidence": "MEDIUM",
+        "horizon_low_cloud_pct": 5,
+        "canvas_cloud_pct": 0,
+        "wind_kmh": 12,
+        "gust_kmh": 50,
+        "wind_dir_deg": 13,
+        "visibility_km": 32,
+        "precip_mm": 0.0,
+        "summary_cs": "Západ slunce vypadá slibně. Skóre 81 %. Nejslabší stránka: vítr (nárazy 50 km/h).",
+        "problem": null,
+        "weakest": "wind_comfort",
+        "warnings": [],
+        "alerts": [],
+        "sun_azimuth_deg": 242,
+        "terrain_cutoff_deg": 0.0,
+        "target_date": "2026-12-20",
+        "relative": null,
+        "weather": {
+          "funchal": {
+            "rain": "none",
+            "rain_mm": 0.0,
+            "rain_prob_pct": 0,
+            "rain_from": null,
+            "rain_to": null,
+            "sky": "clear",
+            "temp_min_c": 16,
+            "temp_max_c": 20,
+            "gust_max_kmh": 29
+          },
+          "pico_ruivo": {
+            "rain": "none",
+            "rain_mm": 0.0,
+            "rain_prob_pct": 0,
+            "rain_from": null,
+            "rain_to": null,
+            "sky": "partly",
+            "temp_min_c": 3,
+            "temp_max_c": 7,
+            "gust_max_kmh": 58
           }
         }
       }
@@ -5991,92 +6009,67 @@
       "elevation_m": 1150
     },
     "webcam_url": "https://www.netmadeira.com/webcams-madeira/rabacal-madeira",
-    "day": "today",
-    "date": "2026-12-17",
-    "verdict": "PARTIAL",
-    "score": 54,
-    "peak_score": 54,
-    "peak_hour": 17,
-    "humidity": 89,
-    "forest_humidity": 93,
-    "rh_900": 94,
-    "rh_850": 88,
-    "cloud_coverage_local": 66,
-    "cloud_base_m": 1362,
-    "visibility_m": 6160,
-    "wind_gusts": 52,
+    "day": "tomorrow",
+    "date": "2026-12-18",
+    "verdict": "MYSTIC",
+    "score": 91,
+    "peak_score": 91,
+    "peak_hour": 9,
+    "humidity": 98,
+    "forest_humidity": 98,
+    "rh_900": 98,
+    "rh_850": 100,
+    "cloud_coverage_local": 89,
+    "cloud_base_m": 1188,
+    "visibility_m": 960,
+    "wind_gusts": 46,
     "rain": 0.0,
-    "temp": 9.5,
-    "dew_point_spread": 1.7,
-    "wind_speed": 10,
-    "wind_dir_deg": 358,
+    "temp": 11.4,
+    "dew_point_spread": 0.3,
+    "wind_speed": 9,
+    "wind_dir_deg": 2,
     "best_window_hours": [
-      17,
-      20
+      9,
+      12
     ],
-    "best_window": "Večer 17:00–20:00",
-    "summary": "Převalující se cáry mlhy, mezi nimi občasné protrhání.",
+    "best_window": "Dopoledne 09:00–12:00",
+    "summary": "Hustá mlha sedí přímo mezi stromy, svěží vítr – vezměte foťák!",
     "slots": [
+      {
+        "hour": 9,
+        "score": 91,
+        "verdict": "MYSTIC"
+      },
+      {
+        "hour": 13,
+        "score": 76,
+        "verdict": "MYSTIC"
+      },
       {
         "hour": 17,
         "score": 54,
         "verdict": "PARTIAL"
       }
     ],
-    "target_date": "2026-12-17",
-    "relative": "today",
-    "today": {
-      "date": "2026-12-17",
-      "verdict": "PARTIAL",
-      "score": 54,
-      "peak_score": 54,
-      "peak_hour": 17,
-      "humidity": 89,
-      "forest_humidity": 93,
-      "rh_900": 94,
-      "rh_850": 88,
-      "cloud_coverage_local": 66,
-      "cloud_base_m": 1362,
-      "visibility_m": 6160,
-      "wind_gusts": 52,
-      "rain": 0.0,
-      "temp": 9.5,
-      "dew_point_spread": 1.7,
-      "wind_speed": 10,
-      "wind_dir_deg": 358,
-      "best_window_hours": [
-        17,
-        20
-      ],
-      "best_window": "Večer 17:00–20:00",
-      "summary": "Převalující se cáry mlhy, mezi nimi občasné protrhání.",
-      "slots": [
-        {
-          "hour": 17,
-          "score": 54,
-          "verdict": "PARTIAL"
-        }
-      ],
-      "target_date": "2026-12-17",
-      "relative": "today"
-    },
+    "target_date": "2026-12-18",
+    "relative": "tomorrow",
     "tomorrow": {
       "date": "2026-12-18",
       "verdict": "MYSTIC",
       "score": 91,
       "peak_score": 91,
       "peak_hour": 9,
-      "humidity": 99,
+      "humidity": 98,
       "forest_humidity": 98,
       "rh_900": 98,
       "rh_850": 100,
       "cloud_coverage_local": 89,
-      "cloud_base_m": 1175,
+      "cloud_base_m": 1188,
       "visibility_m": 960,
       "wind_gusts": 46,
       "rain": 0.0,
       "temp": 11.4,
-      "dew_point_spread": 0.2,
+      "dew_point_spread": 0.3,
       "wind_speed": 9,
       "wind_dir_deg": 2,
       "best_window_hours": [
@@ -6112,9 +6105,9 @@
       "name": "Pico do Arieiro",
       "altitude_m": 1818,
       "category": "mountain",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/pico-do-arieiro/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/pico-do-arieiro/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/pico-do-arieiro/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/pico-do-arieiro/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/pico-do-arieiro",
       "spot_id": "arieiro",
       "lat": 32.7358,
@@ -6129,9 +6122,9 @@
       "current_weather": {
         "temp": 5,
         "feels_like": 2,
-        "wind_kmh": 7,
-        "gusts_kmh": 41,
-        "humidity_pct": 83,
+        "wind_kmh": 9,
+        "gusts_kmh": 44,
+        "humidity_pct": 82,
         "precip_mm": 0.0,
         "weather_code": 3,
         "condition_key": "overcast",
@@ -6144,9 +6137,9 @@
       "name": "Achada do Teixeira",
       "altitude_m": 1590,
       "category": "mountain",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/achada-do-teixeira/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/achada-do-teixeira/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/achada-do-teixeira/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/achada-do-teixeira/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/achada-do-teixeira",
       "spot_id": null,
       "lat": 32.764,
@@ -6154,10 +6147,10 @@
       "forecast": null,
       "current_weather": {
         "temp": 6,
-        "feels_like": 4,
-        "wind_kmh": 7,
-        "gusts_kmh": 41,
-        "humidity_pct": 83,
+        "feels_like": 3,
+        "wind_kmh": 9,
+        "gusts_kmh": 44,
+        "humidity_pct": 82,
         "precip_mm": 0.0,
         "weather_code": 3,
         "condition_key": "overcast",
@@ -6170,20 +6163,20 @@
       "name": "Eira do Serrado",
       "altitude_m": 1095,
       "category": "mountain",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/eira-do-serrado/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/eira-do-serrado/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/eira-do-serrado/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/eira-do-serrado/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/eira-do-serrado",
       "spot_id": null,
       "lat": 32.7125,
       "lon": -16.9606,
       "forecast": null,
       "current_weather": {
-        "temp": 10,
-        "feels_like": 8,
-        "wind_kmh": 7,
-        "gusts_kmh": 41,
-        "humidity_pct": 83,
+        "temp": 9,
+        "feels_like": 7,
+        "wind_kmh": 9,
+        "gusts_kmh": 44,
+        "humidity_pct": 82,
         "precip_mm": 0.0,
         "weather_code": 3,
         "condition_key": "overcast",
@@ -6196,26 +6189,26 @@
       "name": "Rabaçal",
       "altitude_m": 1100,
       "category": "forest",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/rabacal-madeira/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/rabacal-madeira/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/rabacal-madeira/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/rabacal-madeira/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/rabacal-madeira",
       "spot_id": "fanal",
       "lat": 32.755,
       "lon": -17.1317,
       "forecast": {
         "kind": "fog",
-        "verdict": "PARTIAL",
-        "score": 54,
-        "relative": "today",
-        "target_date": "2026-12-17"
+        "verdict": "MYSTIC",
+        "score": 91,
+        "relative": "tomorrow",
+        "target_date": "2026-12-18"
       },
       "current_weather": {
         "temp": 9,
         "feels_like": 7,
         "wind_kmh": 10,
-        "gusts_kmh": 49,
-        "humidity_pct": 90,
+        "gusts_kmh": 51,
+        "humidity_pct": 95,
         "precip_mm": 0.0,
         "weather_code": 3,
         "condition_key": "overcast",
@@ -6228,20 +6221,20 @@
       "name": "Santo da Serra",
       "altitude_m": 670,
       "category": "forest",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/santo-da-serra-golf/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/santo-da-serra-golf/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/santo-da-serra-golf/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/santo-da-serra-golf/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/santo-da-serra-golf",
       "spot_id": null,
       "lat": 32.7258,
       "lon": -16.8153,
       "forecast": null,
       "current_weather": {
-        "temp": 13,
-        "feels_like": 11,
-        "wind_kmh": 7,
-        "gusts_kmh": 36,
-        "humidity_pct": 78,
+        "temp": 12,
+        "feels_like": 10,
+        "wind_kmh": 8,
+        "gusts_kmh": 42,
+        "humidity_pct": 74,
         "precip_mm": 0.0,
         "weather_code": 3,
         "condition_key": "overcast",
@@ -6254,9 +6247,9 @@
       "name": "Monte",
       "altitude_m": 580,
       "category": "forest",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/monte/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/monte/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/monte/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/monte/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/monte",
       "spot_id": null,
       "lat": 32.676,
@@ -6264,10 +6257,10 @@
       "forecast": null,
       "current_weather": {
         "temp": 13,
-        "feels_like": 12,
-        "wind_kmh": 7,
-        "gusts_kmh": 36,
-        "humidity_pct": 78,
+        "feels_like": 11,
+        "wind_kmh": 8,
+        "gusts_kmh": 42,
+        "humidity_pct": 74,
         "precip_mm": 0.0,
         "weather_code": 3,
         "condition_key": "overcast",
@@ -6280,20 +6273,20 @@
       "name": "Ponta do Sol",
       "altitude_m": 20,
       "category": "sunset",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/ponta-do-sol/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/ponta-do-sol/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/ponta-do-sol/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/ponta-do-sol/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/ponta-do-sol",
       "spot_id": null,
       "lat": 32.6783,
       "lon": -17.1034,
       "forecast": null,
       "current_weather": {
-        "temp": 19,
-        "feels_like": 18,
-        "wind_kmh": 8,
+        "temp": 18,
+        "feels_like": 17,
+        "wind_kmh": 9,
         "gusts_kmh": null,
-        "humidity_pct": 62,
+        "humidity_pct": 66,
         "precip_mm": 0.0,
         "weather_code": 3,
         "condition_key": "overcast",
@@ -6306,20 +6299,20 @@
       "name": "Ribeira Brava",
       "altitude_m": 20,
       "category": "sunset",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/ribeira-brava/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/ribeira-brava/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/ribeira-brava/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/ribeira-brava/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/ribeira-brava",
       "spot_id": null,
       "lat": 32.673,
       "lon": -17.062,
       "forecast": null,
       "current_weather": {
-        "temp": 19,
-        "feels_like": 18,
-        "wind_kmh": 8,
+        "temp": 18,
+        "feels_like": 17,
+        "wind_kmh": 9,
         "gusts_kmh": null,
-        "humidity_pct": 62,
+        "humidity_pct": 66,
         "precip_mm": 0.0,
         "weather_code": 3,
         "condition_key": "overcast",
@@ -6332,20 +6325,20 @@
       "name": "Câmara de Lobos",
       "altitude_m": 10,
       "category": "sunset",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/camara-de-lobos-baia/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/camara-de-lobos-baia/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/camara-de-lobos-baia/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/camara-de-lobos-baia/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/camara-de-lobos-baia",
       "spot_id": null,
       "lat": 32.648,
       "lon": -16.977,
       "forecast": null,
       "current_weather": {
-        "temp": 18,
+        "temp": 17,
         "feels_like": 18,
-        "wind_kmh": 5,
+        "wind_kmh": 2,
         "gusts_kmh": null,
-        "humidity_pct": 79,
+        "humidity_pct": 83,
         "precip_mm": 0.0,
         "weather_code": 3,
         "condition_key": "overcast",
@@ -6358,20 +6351,20 @@
       "name": "Funchal – Baía",
       "altitude_m": 10,
       "category": "sunset",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/funchal-baia-do-funchal/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/funchal-baia-do-funchal/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/funchal-baia-do-funchal/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/funchal-baia-do-funchal/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/funchal-baia-do-funchal",
       "spot_id": null,
       "lat": 32.642,
       "lon": -16.914,
       "forecast": null,
       "current_weather": {
-        "temp": 18,
+        "temp": 17,
         "feels_like": 18,
-        "wind_kmh": 5,
+        "wind_kmh": 2,
         "gusts_kmh": null,
-        "humidity_pct": 79,
+        "humidity_pct": 83,
         "precip_mm": 0.0,
         "weather_code": 3,
         "condition_key": "overcast",
@@ -6384,9 +6377,9 @@
       "name": "Porto Moniz",
       "altitude_m": 15,
       "category": "coast",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/porto-moniz/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/porto-moniz/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/porto-moniz/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/porto-moniz/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/porto-moniz",
       "spot_id": null,
       "lat": 32.866,
@@ -6397,8 +6390,8 @@
         "feels_like": 17,
         "wind_kmh": 9,
         "gusts_kmh": 40,
-        "humidity_pct": 80,
-        "precip_mm": 0.0,
+        "humidity_pct": 86,
+        "precip_mm": 0.03,
         "weather_code": 3,
         "condition_key": "overcast",
         "icon": "☁️",
@@ -6410,9 +6403,9 @@
       "name": "Seixal",
       "altitude_m": 10,
       "category": "coast",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/seixal/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/seixal/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/seixal/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/seixal/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/seixal",
       "spot_id": null,
       "lat": 32.8265,
@@ -6423,8 +6416,8 @@
         "feels_like": 17,
         "wind_kmh": 9,
         "gusts_kmh": 40,
-        "humidity_pct": 80,
-        "precip_mm": 0.0,
+        "humidity_pct": 86,
+        "precip_mm": 0.03,
         "weather_code": 3,
         "condition_key": "overcast",
         "icon": "☁️",
@@ -6436,20 +6429,20 @@
       "name": "Boaventura",
       "altitude_m": 280,
       "category": "coast",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/boaventura/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/boaventura/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/boaventura/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/boaventura/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/boaventura",
       "spot_id": null,
       "lat": 32.815,
       "lon": -16.998,
       "forecast": null,
       "current_weather": {
-        "temp": 16,
+        "temp": 15,
         "feels_like": 14,
         "wind_kmh": 12,
         "gusts_kmh": null,
-        "humidity_pct": 77,
+        "humidity_pct": 79,
         "precip_mm": 0.0,
         "weather_code": 3,
         "condition_key": "overcast",
@@ -6462,20 +6455,20 @@
       "name": "São Jorge",
       "altitude_m": 270,
       "category": "coast",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/sao-jorge/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/sao-jorge/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/sao-jorge/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/sao-jorge/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/sao-jorge",
       "spot_id": null,
       "lat": 32.833,
       "lon": -16.906,
       "forecast": null,
       "current_weather": {
-        "temp": 16,
+        "temp": 15,
         "feels_like": 14,
         "wind_kmh": 12,
         "gusts_kmh": null,
-        "humidity_pct": 77,
+        "humidity_pct": 79,
         "precip_mm": 0.0,
         "weather_code": 3,
         "condition_key": "overcast",
@@ -6488,25 +6481,25 @@
       "name": "Machico",
       "altitude_m": 10,
       "category": "coast",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/machico/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/machico/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/machico/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/machico/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/machico",
       "spot_id": null,
       "lat": 32.719,
       "lon": -16.765,
       "forecast": null,
       "current_weather": {
-        "temp": 18,
-        "feels_like": 17,
-        "wind_kmh": 8,
+        "temp": 17,
+        "feels_like": 16,
+        "wind_kmh": 10,
         "gusts_kmh": null,
-        "humidity_pct": 71,
+        "humidity_pct": 74,
         "precip_mm": 0.0,
-        "weather_code": 3,
-        "condition_key": "overcast",
-        "icon": "☁️",
-        "condition": "☁️ Zataženo"
+        "weather_code": 2,
+        "condition_key": "partly",
+        "icon": "⛅",
+        "condition": "⛅ Polojasno"
       }
     },
     {
@@ -6514,9 +6507,9 @@
       "name": "Caniçal",
       "altitude_m": 15,
       "category": "coast",
-      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/canical/2026-12-17/17_30.jpg",
-      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/canical/2026-12-17/17_00.jpg",
-      "snapshot_time": "17:30",
+      "snapshot_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/canical/2026-12-17/19_00.jpg",
+      "fallback_url": "https://www.netmadeira.com/assets/images/services/webcams/timelapses/netmadeira/canical/2026-12-17/18_30.jpg",
+      "snapshot_time": "19:00",
       "live_url": "https://www.netmadeira.com/webcams-madeira/canical",
       "spot_id": "ponta_do_rosto",
       "lat": 32.7385,
@@ -6529,16 +6522,16 @@
         "target_date": "2026-12-18"
       },
       "current_weather": {
-        "temp": 18,
-        "feels_like": 17,
-        "wind_kmh": 8,
+        "temp": 17,
+        "feels_like": 16,
+        "wind_kmh": 10,
         "gusts_kmh": null,
-        "humidity_pct": 71,
+        "humidity_pct": 74,
         "precip_mm": 0.0,
-        "weather_code": 3,
-        "condition_key": "overcast",
-        "icon": "☁️",
-        "condition": "☁️ Zataženo"
+        "weather_code": 2,
+        "condition_key": "partly",
+        "icon": "⛅",
+        "condition": "⛅ Polojasno"
       }
     }
   ]
